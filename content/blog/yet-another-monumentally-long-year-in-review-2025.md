@@ -5,7 +5,7 @@ author: "Matteo Bianchi"
 category: "Personal"
 image: "/images/blog/yet-another-monumentally-long-year-in-review-2025.webp"
 imageAlt: "Matteo Bianchi and guitarist Lorenzo after a recording session"
-excerpt: "I just wanted the title to spell YAML, fool.Why I write these reviewsWelcome to my usual “year in review” blog. If you’re new here, let me explain: every year, I commit to sharing my experiences, wins, and failures in public. Why? Because I believe..."
+excerpt: "I just wanted the title to spell YAML, fool. Welcome to my usual “year in review” blog. If you’re new here, let me explain: every year, I commit to sharing my experiences, wins, and failures in public. Why I write these reviews? Because I believe..."
 ---
 
 #### I just wanted the title to spell YAML, fool.
