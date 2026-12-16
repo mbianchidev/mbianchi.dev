@@ -1,25 +1,27 @@
 ---
-title: "Moguri is open source, in three repos"
+title: "Moguri is open source"
 date: "YYYY-MM-DDT09:00:00+02:00"
 editedAt: null
 author: "Matteo Bianchi"
 category: "Open Source"
-excerpt: "Moguri is now MIT licensed and split into desktop, SDK and terminal repositories. Here's what went where, how to install it and what is still alpha."
-image: "TODO"
-imageAlt: "TODO"
+excerpt: "Moguri, my harness for coding agents, is MIT licensed and in beta. Here's what it does, what lives where, how to install it and what is still missing."
+image: "/images/blog/moguri-desktop.webp"
+imageAlt: "Moguri desktop app with the session list, a conversation and the Insights panel showing environment, model, autonomy, budget and usage"
 tags:
   - Open Source
   - AI
   - Moguri
 ---
 
-# Moguri is open source, in three repos
+# Moguri is open source
 
-> **TODO(Matteo):** This is a draft for your review. Facts, versions and commands were checked on 2026-11-29 against the Moguri repositories, their releases, [moguri-dev/moguri#93](https://github.com/moguri-dev/moguri/issues/93), decision D75 and the Homebrew tap. Every line starting with TODO needs your words, an opinion or a decision. Delete all of them, pick a cover image and set the date before publishing.
+> **TODO(Matteo):** This is a draft for your review. Facts, versions and commands were checked on 2026-12-16 against the Moguri repositories, their releases, [moguri-dev/moguri#93](https://github.com/moguri-dev/moguri/issues/93), the website and the Homebrew tap. Every line starting with TODO needs your words, an opinion or a decision. Delete all of them, and set the date before publishing. Moguri releases on every merge, so recheck version numbers on that day.
 
 On November 23, Moguri went public. All of it, MIT licensed, with its git history intact.
 
-It also stopped being one repository. The desktop app, the SDK and the terminal UI now live in three separate repos under the [moguri-dev](https://github.com/moguri-dev) organization. They release on their own, and you can install them separately.
+It also stopped being one repository. The desktop app, the SDK and the terminal UI were split into separate repos under the [moguri-dev](https://github.com/moguri-dev) organization. They release on their own, and you can install them separately.
+
+The short version of everything, with downloads and docs, is on [moguri.synctune.it](https://moguri.synctune.it/).
 
 > **TODO(Matteo):** One or two lines on why this matters to you. What made you decide to open-source it now?
 
@@ -34,21 +36,23 @@ Moguri is a model-agnostic AI harness for engineering work. In plain words, it r
 - **Autonomy.** Manual is the default and asks before every command and file edit. Guided recommends and you confirm. Autonomous and Autopilot approve tools on their own, and hard policy still wins.
 - **Budget.** Optional token and USD caps on every model call. Usage a provider doesn't report shows up as unknown, never as zero.
 
+![Moguri desktop app with the session list, a conversation and the Insights panel showing environment, model, autonomy, budget and usage. The data is generated test data.](/images/blog/moguri-desktop.webp)
+
 None of these are instructions in a prompt that a model may or may not follow. One local service on your Mac owns every session and enforces them. The desktop app, the terminal UI, the `moguri` CLI and the SDK are all clients of that service, so a session you start in the terminal continues in the desktop app. The service records everything as an append-only event stream in an encrypted SQLite store. Drafts, queued prompts, sessions and artifacts survive restarts and crashes.
+
+You don't have to drop the agent you already use either. Agent harnesses run Claude Code, Codex CLI, Antigravity or Gemini CLI inside a Moguri chat. Each keeps its own sign-in, Moguri approves the tool calls and keeps the transcript, and all of them are off until you turn them on.
 
 It's original code built on maintained open-source libraries, not a fork of another agent. The [README](https://github.com/moguri-dev/moguri#readme) lists the features, and [implemented capabilities](https://github.com/moguri-dev/moguri/blob/main/docs/features.md) has the full detail.
 
 > **TODO(Matteo):** Who is it for, in your words, and why you built it instead of using an existing agent. One concrete moment beats a feature list.
 
-> **TODO(Matteo):** Image. The desktop screenshot from the Moguri README, `docs/assets/design/after-conversation-1280.png`, could go here if you're fine reusing it. Import it as WebP under `public/images/blog/`. Alt text brief: the Moguri desktop app with the session list, a conversation and the Insights panel showing environment, model, autonomy, budget and usage.
-
-## Why three repos
+## Why split it
 
 Until late November, everything lived in `mbianchidev/moguri`. The SDK, the local service and its workers, the protocol, the terminal UI, the CLI and the desktop app all sat in one tree. The clients imported the SDK by source path, and a few of those imports reached past its public entry points into protocol and service code.
 
 So the first step didn't move anything. [One PR](https://github.com/moguri-dev/moguri/pull/98) rerouted those imports through the SDK's public entry points and added a test that fails whenever the desktop, TUI or CLI imports anything else. After that, the move itself was mostly mechanical. The SDK, service, protocol and client packages went to [moguri-sdk](https://github.com/moguri-dev/moguri-sdk), the terminal UI and CLI went to [moguri-tui](https://github.com/moguri-dev/moguri-tui), and the desktop app stayed and [started consuming both as packages](https://github.com/moguri-dev/moguri/pull/99).
 
-Now the three version independently. The desktop is at 0.32.0-beta.3, the SDK and TUI at 0.32.0-alpha.11. A shared protocol version keeps them compatible, not matching version numbers.
+Now each one versions independently. The SDK and TUI get a patch release on every merge, so their numbers run ahead of each other all the time. A shared protocol version keeps everything compatible, not matching version numbers.
 
 > **TODO(Matteo):** Why split at all? Independent releases, letting people build on the SDK, a TUI you can install without the app, something else? This is the paragraph only you can write.
 
@@ -58,11 +62,13 @@ The whole thing ran from one plan, [moguri-dev/moguri#93](https://github.com/mog
 
 ## What is where now
 
-| Repository | What's in it | Package | Latest release |
+| Repository | What's in it | Ships as | Latest release |
 | --- | --- | --- | --- |
-| [moguri-dev/moguri](https://github.com/moguri-dev/moguri) | The desktop app. It bundles the TUI and CLI and can install the `moguri` command | DMG on GitHub Releases | [0.32.0-beta.3](https://github.com/moguri-dev/moguri/releases/tag/v0.32.0-beta.3) |
-| [moguri-dev/moguri-sdk](https://github.com/moguri-dev/moguri-sdk) | The typed SDK, the local service that owns every session, and its model, tool, MCP, terminal, document and SSH workers | `@moguri-dev/sdk` | [0.32.0-alpha.11](https://github.com/moguri-dev/moguri-sdk/releases/tag/v0.32.0-alpha.11) |
-| [moguri-dev/moguri-tui](https://github.com/moguri-dev/moguri-tui) | The terminal UI and the `moguri` CLI | `@moguri-dev/tui` | [0.32.0-alpha.11](https://github.com/moguri-dev/moguri-tui/releases/tag/v0.32.0-alpha.11) |
+| [moguri](https://github.com/moguri-dev/moguri) | The desktop app and the product docs. It bundles the TUI and CLI and can install the `moguri` command | DMG and Homebrew cask | [0.33.1](https://github.com/moguri-dev/moguri/releases/tag/v0.33.1) |
+| [moguri-sdk](https://github.com/moguri-dev/moguri-sdk) | The typed SDK, the local service that owns every session, its workers and the phone gateway | `@moguri-dev/sdk` | [0.32.18](https://github.com/moguri-dev/moguri-sdk/releases/tag/v0.32.18) |
+| [moguri-tui](https://github.com/moguri-dev/moguri-tui) | The terminal UI and the `moguri` CLI | `@moguri-dev/tui` and Homebrew formula | [0.32.10](https://github.com/moguri-dev/moguri-tui/releases/tag/v0.32.10) |
+| [moguri-mobile-client](https://github.com/moguri-dev/moguri-mobile-client) | The phone web app, still alpha | Bundled with the desktop app | [0.2.0](https://github.com/moguri-dev/moguri-mobile-client/releases/tag/v0.2.0) |
+| [moguri-android](https://github.com/moguri-dev/moguri-android) | An Android shell around the phone web app, still alpha | APK | [0.2.2](https://github.com/moguri-dev/moguri-android/releases/tag/v0.2.2) |
 
 The desktop repo is the old `mbianchidev/moguri`, transferred to the org. The plan was to rename it `moguri-desktop`. I kept `moguri` instead, and GitHub redirects the old URLs.
 
@@ -70,13 +76,13 @@ The two new repos were carved out with `git filter-repo` on fresh clones, so the
 
 The tests moved too, and none got lost on the way. Of the 682 test files at the split point, 453 went to the SDK, 46 to the TUI and 181 stayed with the desktop app. Two live in both.
 
-The website is [moguri.synctune.it](https://moguri.synctune.it/).
+The last two showed up after the split. You can follow your sessions from your phone, answer questions, approve a tool call or hit **Stop**. The phone talks to your own Mac over [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve), and the gateway is off until you turn it on. The [mobile client README](https://github.com/moguri-dev/moguri-mobile-client#readme) has the setup.
 
-> **TODO(Matteo):** On 2026-11-29 the website still said "macOS alpha, 0.32.0-alpha.1" and "The first public release isn't out yet." Update it before this post links to it.
+The website has its own [repo](https://github.com/moguri-dev/moguri.synctune.it) too, with the [user guide](https://moguri.synctune.it/docs/) and [developer docs](https://moguri.synctune.it/developers/).
 
 <h2 id="how-to-install-it">How to install it</h2>
 
-Moguri runs on Apple silicon Macs only. There are no Intel or Linux builds. Pick one of the options below.
+Moguri runs on Apple silicon Macs only. There are no Intel or Linux builds. Grab it from the [download page](https://moguri.synctune.it/download/), or pick one of the options below.
 
 ### Homebrew, desktop app
 
@@ -101,7 +107,7 @@ brew install mbianchidev/tap/moguri-tui
 moguri tui --project /absolute/path/to/project
 ```
 
-This is the TUI and the CLI without the app. It runs on Homebrew's Node.js, which has to be version 26, and takes about 550 MB because the SDK ships the local service, its workers and their native modules.
+This is the TUI and the CLI without the app. It runs on Homebrew's Node.js, which has to be Node.js 26 (26.4 or newer), and takes about 550 MB because the SDK ships the local service, its workers and their native modules.
 
 Install the cask or the formula, not both. Both provide the `moguri` command. The plan was to have them declare a conflict with each other, but Homebrew can't declare one between a cask and a formula. So both packages tell you to pick one, and whichever you install second can't link `moguri`. The tap's guides for [Moguri](https://github.com/mbianchidev/homebrew-tap/blob/main/docs/moguri.md) and [Moguri TUI](https://github.com/mbianchidev/homebrew-tap/blob/main/docs/moguri-tui.md) cover the details.
 
@@ -125,10 +131,10 @@ Put the token in your user `~/.npmrc` as `//npm.pkg.github.com/:_authToken=...`,
 
 ```sh
 npm config set @moguri-dev:registry https://npm.pkg.github.com
-npm install -g @moguri-dev/tui@0.32.0-alpha.11
+npm install -g @moguri-dev/tui
 ```
 
-For the SDK, install `@moguri-dev/sdk@0.32.0-alpha.11` with an exact pin. It exports a browser-safe client, Node.js helpers that start and connect to the service, optional React bindings and an MCP gateway server. The [SDK reference](https://github.com/moguri-dev/moguri-sdk/blob/main/docs/sdk.md) documents every API.
+For the SDK, install `@moguri-dev/sdk@0.32.18` with an exact pin. It exports a browser-safe client, Node.js helpers that start and connect to the service, optional React bindings and an MCP gateway server. The [SDK reference](https://github.com/moguri-dev/moguri-sdk/blob/main/docs/sdk.md) documents every API.
 
 That token requirement is also why the Homebrew formula skips the registry entirely. It installs the TUI tarball from the moguri-tui GitHub release and the exact SDK tarball that the TUI pins from the moguri-sdk release.
 
@@ -162,20 +168,18 @@ CI stretches the test harness deadlines by four times, never the product budgets
 
 > **TODO(Matteo):** Optional reaction. Is this the right tradeoff, or a workaround you'd rather not have?
 
-## What's still alpha
+## What's still beta
 
 - Apple silicon Macs only. No Intel or Linux builds.
 - Ad-hoc signed, not notarized. The first launch needs **Open Anyway**.
-- The desktop release is tagged beta, but its own release notes still call it an alpha prerelease. Expect breaking changes and keep backups of work you care about.
+- The desktop app, SDK and TUI are beta. The phone clients are alpha. Expect breaking changes and keep backups of work you care about.
 - State migrations are one-way. An older Moguri refuses state written by a newer one, so you can't downgrade.
 - npm installs need a GitHub token, and nothing is on npmjs yet.
 - Plenty of advanced workflows aren't built yet. The [remaining milestone gaps](https://github.com/moguri-dev/moguri/blob/main/docs/remaining-milestone-gaps.md) page lists them.
 
-> **TODO(Matteo):** Confirm the label. Is the desktop app beta now, or should the post call everything alpha?
-
 ## What's next
 
-> **TODO(Matteo):** Yours to write. Facts you could use if you want: the org also has repos for moguri-docs, moguri-server, moguri-ssh, moguri-ide, moguri-vsx-extension, moguri-android and moguri-ios, created as README-only placeholders. Mention them only if you're fine setting that expectation. Planned work is in the [product vision](https://github.com/moguri-dev/moguri/blob/main/docs/vision.md), which is explicitly not a list of implemented features.
+> **TODO(Matteo):** Yours to write. Facts you could use if you want: the org also has placeholder repos for moguri-ios, moguri-server, moguri-ssh, moguri-slack, moguri-ide, moguri-vsx-extension, moguri-docs, moguri-decision and moguri-assistant. Nothing ships from them yet. Mention them only if you're fine setting that expectation. Planned work is in the [product vision](https://github.com/moguri-dev/moguri/blob/main/docs/vision.md), which is explicitly not a list of implemented features.
 
 Contributions are welcome. Read [CONTRIBUTING.md](https://github.com/moguri-dev/moguri/blob/main/CONTRIBUTING.md) first. If an AI wrote part of your contribution, you're still responsible for it, and you have to be able to explain what the code does and why it's needed. Report security problems privately as described in [SECURITY.md](https://github.com/moguri-dev/moguri/blob/main/SECURITY.md), never in a public issue.
 
