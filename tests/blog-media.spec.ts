@@ -233,12 +233,17 @@ for (const article of articles) {
     for (const navigation of await body.getByRole('navigation').all()) {
       for (const width of [390, 1280]) {
         await page.setViewportSize({ width, height: 900 });
-        const title = await navigation.getByRole('heading').first().boundingBox();
-        const list = await navigation.getByRole('list').first().boundingBox();
-        if (!title || !list) {
-          throw new Error('The article contents need a visible title and list');
-        }
-        expect(title.y + title.height).toBeLessThanOrEqual(list.y);
+        const title = navigation.getByRole('heading').first();
+        const list = navigation.getByRole('list').first();
+        await expect(title).toBeVisible();
+        await expect(list).toBeVisible();
+        // Measure both in one evaluation: resizing can shift the page between separate calls.
+        const gap = await title.evaluate(
+          (heading, contents) =>
+            contents!.getBoundingClientRect().top - heading.getBoundingClientRect().bottom,
+          await list.elementHandle()
+        );
+        expect(gap).toBeGreaterThanOrEqual(0);
       }
     }
     const contentsLinks = body.getByRole('navigation').getByRole('link');
