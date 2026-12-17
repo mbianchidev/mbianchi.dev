@@ -165,7 +165,7 @@ for (const article of articles) {
       expect(relative.startsWith('..') || path.isAbsolute(relative)).toBe(false);
       expect((await sharp(asset, { animated: true }).metadata()).format).toBe('webp');
 
-      const response = await request.get(source);
+      const response = await request.get(source, { maxRetries: 2 });
       expect(response.ok(), source).toBe(true);
       expect(response.headers()['content-type'], source).toContain('image/webp');
       expect((await sharp(await response.body()).metadata()).format, source).toBe('webp');
