@@ -1,6 +1,6 @@
 ---
 title: "Saving your 2026 New Year's Eve with AI"
-date: "YYYY-MM-DDT09:00:00+02:00"
+date: "2026-12-17T14:00:00+01:00"
 editedAt: null
 author: "Matteo Bianchi"
 category: "Personal"
