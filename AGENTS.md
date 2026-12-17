@@ -44,7 +44,7 @@ Treat the existing components and CSS tokens as the implementation source of tru
 - The creative north star is **"The Human Release Candidate"**: a high-performance product launch for a human, expressed through a black anodized chassis, fluorescent QA signals, engineering reports, and self-aware release notes.
 - Satire earns attention; inspectable open-source, speaking, delivery, and customer evidence earns credibility. Every joke should reveal useful information.
 - Use one dominant visual idea per section. Prefer asymmetric manifests, ledgers, consoles, and full-width records over repeated equal card grids.
-- Inner routes share the `PageHero` shell, then need route-specific body structures rather than template repetition.
+- Inner routes share the `PageHero` shell, except `/blog`, which opens directly on the archive. They then need route-specific body structures rather than template repetition.
 - Do not drift into a generic SaaS landing page, conventional corporate resume, chaotic meme site, or serious enterprise consultancy.
 
 ### Visual language

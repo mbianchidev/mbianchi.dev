@@ -462,7 +462,7 @@ test.describe('Static route experience', () => {
 
     for (const post of publishedPosts) {
       const archiveRow = page.locator(`[data-blog-slug="${post.slug}"]`);
-      await expect(archiveRow.locator('h3')).toBeVisible();
+      await expect(archiveRow.getByRole('heading')).toBeVisible();
       await expect(archiveRow.locator(`a[href="/blog/${post.slug}/"]`).first()).toBeVisible();
       await expect(archiveRow.locator(`time[datetime="${post.date}"]`)).toBeVisible();
     }
