@@ -1,15 +1,25 @@
 'use client'
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+  type ReactNode,
+} from 'react'
 import { PageHero } from '@/components/PageHero'
 import inner from '@/app/inner.module.css'
 import styles from './draft.module.css'
 
 const previewPassword = 'thereisnocowlevel'
+const subscribeToNothing = () => () => {}
 
 export function BlogDraftGate({ children }: { children: ReactNode }) {
   const [unlocked, setUnlocked] = useState(false)
   const [incorrectPassword, setIncorrectPassword] = useState(false)
+  // Submitting before hydration would reload the page with the password in the URL.
+  const hydrated = useSyncExternalStore(subscribeToNothing, () => true, () => false)
   const passwordInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -60,7 +70,7 @@ export function BlogDraftGate({ children }: { children: ReactNode }) {
               Wrong password. Try again.
             </p>
           ) : null}
-          <button type="submit" className={inner.primaryButton}>
+          <button type="submit" className={inner.primaryButton} disabled={!hydrated}>
             Preview draft
           </button>
           <noscript>

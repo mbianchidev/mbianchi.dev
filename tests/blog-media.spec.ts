@@ -139,6 +139,7 @@ for (const article of articles) {
     await page.goto(article.route, { waitUntil: 'networkidle' });
 
     if (article.draft) {
+      await expect(page.getByRole('button', { name: 'Preview draft' })).toBeEnabled();
       await page.getByLabel('Preview password').fill('thereisnocowlevel');
       await page.getByLabel('Preview password').press('Enter');
     }

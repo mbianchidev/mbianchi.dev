@@ -82,18 +82,18 @@ test.describe('Short links', () => {
         : redirect.destination;
       const expectedStatus = redirect.permanent ? 308 : 307;
 
-      const canonicalResponse = await request.get(redirect.source, { maxRedirects: 0 });
+      const canonicalResponse = await request.get(redirect.source, { maxRedirects: 0, maxRetries: 2 });
       expect(canonicalResponse.status(), redirect.source).toBe(308);
       expect(canonicalResponse.headers().location, redirect.source).toBe(`${redirect.source}/`);
 
-      const response = await request.get(`${redirect.source}/`, { maxRedirects: 0 });
+      const response = await request.get(`${redirect.source}/`, { maxRedirects: 0, maxRetries: 2 });
       expect(response.status(), redirect.source).toBe(expectedStatus);
       expect(response.headers().location, redirect.source).toBe(expectedLocation);
     }
   });
 
   test('serves the placeholder resume PDF', async ({ request }) => {
-    const response = await request.get('/static/Matteo_Bianchi_resume.pdf');
+    const response = await request.get('/static/Matteo_Bianchi_resume.pdf', { maxRetries: 2 });
 
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('application/pdf');
@@ -126,7 +126,7 @@ test.describe('Static route experience', () => {
     expect(uneditedPost).toBeDefined();
 
     for (const post of editedPosts) {
-      const response = await request.get(`/blog/${post.slug}/`);
+      const response = await request.get(`/blog/${post.slug}/`, { maxRetries: 2 });
       expect(response.ok(), post.slug).toBe(true);
       const html = await response.text();
       expect(html, post.slug).toContain(
@@ -138,7 +138,7 @@ test.describe('Static route experience', () => {
       throw new Error('Expected at least one blog post without an edit timestamp');
     }
 
-    const response = await request.get(`/blog/${uneditedPost.slug}/`);
+    const response = await request.get(`/blog/${uneditedPost.slug}/`, { maxRetries: 2 });
     expect(response.ok(), uneditedPost.slug).toBe(true);
     expect(await response.text(), uneditedPost.slug).not.toMatch(
       /<article[^>]*>[\s\S]*<time dateTime=/
@@ -146,7 +146,7 @@ test.describe('Static route experience', () => {
   });
 
   test('publishes canonical sitemap and robots metadata routes', async ({ request }) => {
-    const sitemapResponse = await request.get('/sitemap.xml');
+    const sitemapResponse = await request.get('/sitemap.xml', { maxRetries: 2 });
     expect(sitemapResponse.ok()).toBe(true);
 
     const sitemap = await sitemapResponse.text();
@@ -173,7 +173,7 @@ test.describe('Static route experience', () => {
     }
     expect(sitemapUrls.some((url) => url.includes('/redirect/'))).toBe(false);
 
-    const robotsResponse = await request.get('/robots.txt');
+    const robotsResponse = await request.get('/robots.txt', { maxRetries: 2 });
     expect(robotsResponse.ok()).toBe(true);
 
     const robots = await robotsResponse.text();
@@ -234,7 +234,7 @@ test.describe('Static route experience', () => {
       await expect(page.locator('#no-scraping')).toBeVisible();
 
       for (const path of ['/', '/blog/']) {
-        const response = await request.get(path);
+        const response = await request.get(path, { maxRetries: 2 });
         expect(response.ok(), path).toBe(true);
         expect(await response.text(), path).not.toMatch(
           /<meta name="robots" content="[^"]*\bnoindex\b/
@@ -320,7 +320,7 @@ test.describe('Static route experience', () => {
       );
 
       expect(openGraphImage).toBe(new URL(profilePortrait.src, siteConfig.url).toString());
-      const imageResponse = await request.get(new URL(openGraphImage!).pathname);
+      const imageResponse = await request.get(new URL(openGraphImage!).pathname, { maxRetries: 2 });
       expect(imageResponse.ok(), openGraphImage!).toBe(true);
       expect(imageResponse.headers()['content-type']).toContain('image/jpeg');
     }
@@ -371,7 +371,7 @@ test.describe('Static route experience', () => {
       expectedImage
     );
 
-    const imageResponse = await request.get(new URL(expectedImage).pathname);
+    const imageResponse = await request.get(new URL(expectedImage).pathname, { maxRetries: 2 });
     expect(imageResponse.ok()).toBe(true);
     expect(imageResponse.headers()['content-type']).toContain(image.type);
   });
@@ -394,7 +394,7 @@ test.describe('Static route experience', () => {
       await expect(cover).toHaveAttribute('src', withBasePath(expectedPath));
       await expect(cover).toHaveAttribute('alt', /.+/);
 
-      const imageResponse = await request.get(expectedPath);
+      const imageResponse = await request.get(expectedPath, { maxRetries: 2 });
       expect(imageResponse.ok(), expectedPath).toBe(true);
       expect(imageResponse.headers()['content-type']).toContain(image.type);
     }
@@ -424,7 +424,7 @@ test.describe('Static route experience', () => {
   });
 
   test('keeps redirect fallback pages noncanonical and noindex', async ({ request }) => {
-    const response = await request.get('/redirect/blog/');
+    const response = await request.get('/redirect/blog/', { maxRetries: 2 });
     const html = await response.text();
 
     expect(response.ok()).toBe(true);
