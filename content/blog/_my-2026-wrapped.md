@@ -87,8 +87,4 @@ const example = 'code block'
 | --- | --- |
 | Table | Cell |
 
-![Local body image from public/images/blog](/images/blog/article-image.webp)
-
-![Remote source to import before publishing](https://example.com/article-image.webp)
-
 ---
