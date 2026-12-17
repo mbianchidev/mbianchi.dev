@@ -6,8 +6,8 @@ editedAt: null
 author: "Matteo Bianchi"
 category: "Personal"
 excerpt: "One short sentence used in listings and social previews."
-image: "/images/blog/post-cover.webp"
-imageAlt: "Describe the social preview image"
+image: "/images/blog/my-2026-wrapped.webp"
+imageAlt: "Thumbnail reading 2026 was the year of (Linux) desktop (apps), beside a speaker in a black Chelsea Grin T-shirt raising one fist"
 tags:
   - End of Year blog
 readTime: "42 min read"
@@ -86,9 +86,5 @@ const example = 'code block'
 | Column | Value |
 | --- | --- |
 | Table | Cell |
-
-![Local body image from public/images/blog](/images/blog/article-image.webp)
-
-![Remote source to import before publishing](https://example.com/article-image.webp)
 
 ---

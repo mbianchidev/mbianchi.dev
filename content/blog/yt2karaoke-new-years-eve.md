@@ -1,6 +1,6 @@
 ---
 title: "Saving your 2026 New Year's Eve with AI"
-date: "YYYY-MM-DDT09:00:00+02:00"
+date: "2026-12-17T14:00:00+01:00"
 editedAt: null
 author: "Matteo Bianchi"
 category: "Personal"
@@ -12,8 +12,6 @@ tags:
   - Music
   - AI
 ---
-
-# Saving your 2026 New Year's Eve with AI
 
 It's 10pm on December 31. Someone says "karaoke?" and the next twenty minutes go to searching YouTube for "[song] karaoke version", finding an upload with lyrics half a second late, in a key nobody in the room can sing or starting a terrible playlist and having to stick to shitty pop songs.
 
@@ -36,9 +34,9 @@ Don't expect FOH stuff. It's a basic mixer, perfectly fine for karaoke!
 5. The studio side plays the instrumental video and mixes your microphone, and as much of the original singer as you want, live in the browser. Btw I also built [Studio Duo](https://studio-duo.synctune.it/) a simple enough DAW (comparable with Reaper), if you end up wanting to record your best karaoke songs.
 6. It does NOT consume any token, you don't need API keys or to perform any particular set up, it downloads two local AI models that were available even before LLMs exploded. Whisper and Demucs. That's it. 
 
-My test song was Linkin Park's "Given Up", on the theory that if vocal separation and lyric sync should survive harsh vocals and FX like the ones on Chester Bennington screaming, so they they'll survive your drunk uncle from Texas. 
+My test song was Linkin Park's "Given Up", on the theory that if vocal separation and lyric sync survive harsh vocals and FX like the ones on Chester Bennington screaming, they'll survive your drunk uncle from Texas. 
 
-The usage guide says it, but I'm gonna repeat it cause nobody has time to read the fucking manual (lol): automatic transcription isn't perfect (DUH), "especially with screamed vocals". It also does teeny tiny mistakes but I am sure that they don't impact performance as if you use the edited lyrics you are probably singing what anybody else's hears when the right words are used. 
+The usage guide says it, but I'm gonna repeat it cause nobody has time to read the fucking manual (lol): automatic transcription isn't perfect (DUH), "especially with screamed vocals". It also does teeny tiny mistakes but I am sure that they don't impact performance as if you use the edited lyrics you are probably singing what anybody else hears when the right words are used. 
 
 _Spelling and singing part ways more often than you think. 
 Ask me, I'm an extreme vocals coach. One example? If you go Mariah Carey high you are going to emphasize on open vowels way more than closed ones. Notice that next time._
@@ -47,7 +45,7 @@ Ask me, I'm an extreme vocals coach. One example? If you go Mariah Carey high yo
 
 ANYWAY. These are the killer features of the app:
 
-- **A safety net for all the shy singers.** Everyone deserves a chance to have fun and sing, so blend 0 to 100% of the original vocals back in, live, without re-donwloading anything. The presets are Instrumental at 0%, Light guide at 25% and Sing along at 50%. EVERYBODY SINGS.
+- **A safety net for all the shy singers.** Everyone deserves a chance to have fun and sing, so blend 0 to 100% of the original vocals back in, live, without re-downloading anything. The presets are Instrumental at 0%, Light guide at 25% and Sing along at 50%. EVERYBODY SINGS.
 - **A stage window.** It opens a muted, synchronized copy of the video you can drag to the TV and make full screen. The audio plays once, from the studio, not twice with an echo (it used to play twice, AI slops a lot).
 - **A queue with names.** Every song can carry a singer or group name, shown on stage during a countdown between songs. The default is 30 seconds, and you can change it. Use the names responsibly. Or not, just have fun.
 - **Mic effects.** Pitch shift up to 12 semitones either way, EQ and compression on the live mic only. High pitch and Low pitch presets move your voice seven semitones already. You'll find a use for them after the second glass of prosecco.
@@ -105,6 +103,6 @@ The MIT license covers "my" code, not songs, and YouTube has its own opinions ab
 
 _p.s. If you download the usual famous songs, probably you are not hurting anyone (aside from big music Evil Corp), but if you want to karaoke to smaller artists consider supporting them in other ways: going to their gigs, buying merch or music._
 
-[optional reminder] Start with something everyone knows. Leave Linkin Park and the cool Y2K ones for after midnight.
+Start with something everyone knows. Leave Linkin Park and the cool Y2K ones for after midnight.
 
 Consider this my happy new year in advance! BYE, thanks for reading.

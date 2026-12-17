@@ -171,7 +171,7 @@ Scoped overrides retain compatibility with patched dependencies:
   the removed `safeLoad` API. Keep Markdown loading and image generation on the
   shared helper.
 - TypeScript ESLint still requests vulnerable minimatch 10. Its parser's copy
-  uses minimatch 11.0.5 through a scoped override. Keep the typed default-project
+  uses minimatch 11.0.13 through a scoped override. Keep the typed default-project
   glob-boundary coverage until upstream adopts a patched version.
 
 [`tests/dependencies.spec.ts`](../tests/dependencies.spec.ts) protects metadata

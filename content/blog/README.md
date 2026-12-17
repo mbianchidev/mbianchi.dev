@@ -178,6 +178,6 @@ The system will automatically:
 - Sort posts by date
 - Create individual post pages
 
-The in-site archive currently contains the 28 English-language posts published
+The in-site archive currently contains the 29 English-language posts published
 from **I don’t like ChatGPT.** on December 23, 2022 through the latest post.
 Italian-language posts are intentionally excluded.
