@@ -317,6 +317,12 @@ That was SO fucking bad. I can't believe how someone could do that and try to ju
 
 It's only gonna get worse, but it doesn't mean we need to make it worse ourselves.
 
+![Steamed Hams meme: Chalmers asks what is happening in there, Skinner, labeled Anthropic, then OpenAI, then Anthropic again, answers cyber weapons. Can I see? No.](/images/blog/cyber-weapons.webp)
+
+The cyber weapon: hallucinates a billion times and then casually finds a solution to an impossible math problem that gets published as a paper but no one realizes it until a second group of actual researchers reads said paper.
+
+They are building the stupidest weapon tho, which is concerning.
+
 After this violation of trust, let's get back to the last software law I analyzed.
 
 <h3 id="mooer-law">Mooer law</h3>
