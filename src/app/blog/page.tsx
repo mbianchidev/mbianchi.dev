@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { PageHero } from '@/components/PageHero'
 import type { BlogPostMetadata } from '@/lib/markdown'
 import { getSortedPostsData } from '@/lib/markdown'
 import {
@@ -106,16 +105,9 @@ export default function BlogPage() {
 
   return (
     <div className={styles.blogPage}>
-      <PageHero
-        path="/blog"
-        title="Debugging notes."
-        description="Some posts go deep. Some stay shallow. Sometimes they are technical too."
-        tone="light"
-      />
-
       {posts.length === 0 && (
         <section className={styles.emptyState} aria-labelledby="empty-blog">
-          <h2 id="empty-blog">No posts yet. That would be awkward.</h2>
+          <h1 id="empty-blog">No posts yet. That would be awkward.</h1>
           <p>Give me a minute.</p>
         </section>
       )}
@@ -123,7 +115,7 @@ export default function BlogPage() {
       {posts.length > 0 && (
         <section className={styles.archive} aria-labelledby="archive-title">
           <div className={styles.sectionHeading}>
-            <h2 id="archive-title">Some useful posts, some angry, some both.</h2>
+            <h1 id="archive-title">Some useful posts, some angry, some both.</h1>
             <p>Newest first. No paywall. I am not starting a newsletter.</p>
           </div>
           <BlogArchiveSearch topics={topics} total={posts.length} />
@@ -160,7 +152,7 @@ export default function BlogPage() {
                     <span>{post.category}</span>
                   </div>
                   <div className={styles.archiveTitle}>
-                    <h3>{post.title}</h3>
+                    <h2>{post.title}</h2>
                     <p>{makeExcerpt(post, 130)}</p>
                   </div>
                   <Link href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}>

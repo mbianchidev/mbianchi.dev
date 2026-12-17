@@ -22,6 +22,8 @@ Here's the [repo](https://github.com/mbianchidev/yt2karaoke), it is as open sour
 
 Paste YouTube links or pick audio files, sit back and relax. The interface gives you back a ready-to-reproduce instrumental video with lyrics highlighted word by word. Just like good old karaoke at your favorite dive bar.
 
+![The yt2karaoke studio with a song queue, a stage preview highlighting the sung word in yellow, and the vocal mix controls](/images/blog/yt2karaoke-new-years-eve.webp)
+
 Then you run the show for the whole night from a browser tab: queue, singer names, a stage window for the TV and a live mic mixer is included.
 Don't expect FOH stuff. It's a basic mixer, perfectly fine for karaoke!
 

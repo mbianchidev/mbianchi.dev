@@ -38,8 +38,8 @@ test.describe('Blog draft previews', () => {
   test('keeps every draft out of the public publishing pipeline', async ({ request }) => {
     const publicSlugs = getAllPostSlugs();
     const publicPosts = getSortedPostsData();
-    const sitemapResponse = await request.get('/sitemap.xml');
-    const archiveResponse = await request.get('/blog/');
+    const sitemapResponse = await request.get('/sitemap.xml', { maxRetries: 2 });
+    const archiveResponse = await request.get('/blog/', { maxRetries: 2 });
     const manifest = JSON.parse(fs.readFileSync(
       path.join(process.cwd(), '.generated/blog-social-images.json'),
       'utf8'
@@ -74,6 +74,7 @@ test.describe('Blog draft previews', () => {
 
         expect(response?.ok(), slug).toBe(true);
         await expect(page.getByLabel('Preview password')).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Preview draft' })).toBeDisabled();
         await expect(page.getByRole('article')).toHaveCount(0);
       }
     } finally {
@@ -84,7 +85,7 @@ test.describe('Blog draft previews', () => {
   for (const slug of draftSlugs) {
     test(`gates the complete draft preview for ${slug}`, async ({ page, request }, testInfo) => {
       const route = `/blog/draft/${slug}/`;
-      const response = await request.get(route);
+      const response = await request.get(route, { maxRetries: 2 });
 
       expect(response.ok()).toBe(true);
       expect(await response.text()).not.toMatch(/<article\b/);
@@ -117,6 +118,7 @@ test.describe('Blog draft previews', () => {
         });
       }
 
+      await expect(accessGate.getByRole('button', { name: 'Preview draft' })).toBeEnabled();
       await password.fill('incorrect-preview-fixture');
       await password.press('Enter');
 
