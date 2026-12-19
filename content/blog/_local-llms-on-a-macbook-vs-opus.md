@@ -15,9 +15,13 @@ tags:
 
 I have a MacBook with an M5 Max and 128 GB of memory. At some point you look at a machine like that and ask the obvious question: why am I still paying somebody else to run my models?
 
-[TODO(Matteo): why you looked into this now. The bill, privacy, working offline, curiosity? One or two sentences.]
+As of today, most of my usage goes to Claude Opus 5.5. It's good, I'm not here to pretend otherwise.
 
-So I compared three open-weight models I could run on it against Claude Opus 5.5, for coding and a bit of research.
+But there's stuff I'd rather keep on my laptop. My financial data. Some mild vacation planning. Anything that goes near my photos: vacations, friends, concerts, nothing too secret, but nothing I want to give up for training either. And why not, coding.
+
+I also want to rely less and less on American models, if I can. I'm glad Mistral is showing teeth after being way below expectations for a long while. I mean, a long while for the AI era.
+
+So I compared three open-weight models I could run on this machine against Opus 5.5, for coding and a bit of research.
 
 None of them replaces Opus. **Mistral 5 Nano** is the one I'd use every day, **DeepSeek V4.1 Flash** is the smartest but painfully slow on this machine, and I'd skip **Qwen3.8 Flash Next**.
 
@@ -100,6 +104,41 @@ Those scores belong to the original models, not to the compressed files you'd ru
 
 I found no coding scores for the 2-bit DeepSeek and Qwen files. So DeepSeek's 53% is what the full model gets. What's left after squeezing it to 2 bits, I don't know.
 
+## And against everybody else?
+
+Opus is what I use, but it's a high bar. Here's the rest of the lineup from Anthropic, OpenAI and Google, with the three local models at the bottom. Scores are percentages, prices are dollars per million tokens.
+
+| Model | Terminal-Bench 4.1 | FrontierCode 2.0 | Price, in / out |
+| --- | --- | --- | --- |
+| **Small and cheap** |  |  |  |
+| [Haiku 5.5](https://artificialanalysis.ai/models/claude-haiku-5-5) | 33.3 | 34.9 | $0.10 / $0.50 |
+| [GPT-6 Luna](https://artificialanalysis.ai/models/gpt-6-luna) | 12.6 | 25.2 | $0.10 / $0.50 |
+| [Gemini 3.5 Flash-Lite](https://artificialanalysis.ai/models/gemini-3-5-flash-lite) | 1.0 | 6.0 | $0.30 / $2.50 |
+| **Middle** |  |  |  |
+| [Sonnet 5.5](https://artificialanalysis.ai/models/claude-sonnet-5-5) | 65.2 | 41.9 | $2 / $10 |
+| [GPT-6.1 Terra](https://artificialanalysis.ai/models/gpt-6-1-terra) | 56.6 | 42.1 | $1 / $5 |
+| [Gemini Helium](https://artificialanalysis.ai/models/gemini-helium) | 61.6 | 40.2 | $1.50 / $7.50 |
+| **Big** |  |  |  |
+| [Opus 5.5](https://artificialanalysis.ai/models/claude-opus-5-5) | 59.1 | 46.9 | $4 / $20 |
+| [GPT-6.2 Sol](https://artificialanalysis.ai/models/gpt-6-2-sol) | 60.1 | 44.4 | $2 / $10 |
+| [Gemini 4 Neon](https://artificialanalysis.ai/models/gemini-4-neon) | 65.2 | 44.4 | $3 / $15 |
+| **Biggest** |  |  |  |
+| [Fable 5.2](https://artificialanalysis.ai/models/claude-fable-5-2) | 61.6 | 48.8 | $8 / $40 |
+| [GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra) | 63.6 | 48.1 | $8 / $40 |
+| [Gemini 4 Carbon](https://artificialanalysis.ai/models/gemini-4-carbon) | 66.2 | 40.6 | $4 / $20 |
+| **On my laptop** |  |  |  |
+| DeepSeek V4.1 Flash | 53.0 | 28.4 | Electricity |
+| Mistral 5 Nano | 32.8 | 28.2 | Electricity |
+| Qwen3.8 Flash Next | 24.2 | 27.1 | Electricity |
+
+Cloud scores are at the highest effort Artificial Analysis tested, and prices are the base API rates. The groups are mine, the vendors don't map their models to each other. Google was the hardest one, because nothing in its Gemini 4 family is as cheap as Haiku or as expensive as Fable.
+
+Now it looks different. Nano is basically Haiku on Terminal-Bench, and a few points behind it on FrontierCode. All three local models beat Luna on both. The usual caveat applies, those are the scores of the full models and not of the compressed files I'd run, but "a small cloud model that never leaves my laptop" is a much fairer way to look at Nano than "a bad Opus".
+
+Haiku and Luna also cost ten cents per million input tokens. Nobody should buy a MacBook to beat that price.
+
+Speed is the other surprise. The cloud models in that table go from 53 tokens per second for Terra to 326 for Flash-Lite. Nano at 80 on a laptop writes faster than Terra, Sol and Astra do at max effort.
+
 ## If you want DeepSeek anyway
 
 There are three builds and all of them stream from the SSD on 128 GB.
@@ -122,16 +161,27 @@ I'd use Q2 if I'm sitting there waiting, and MXFP4 for something that can run ov
 
 ## What I'd use for what
 
-- **Small edits, scripts, code that can't leave the laptop.** Mistral 5 Nano, MXFP4, with MTP on.
+- **Finances, photos, vacation plans.** Mistral 5 Nano. It reads images too, and my files never have to leave the laptop.
+- **Small edits and scripts.** Nano again, MXFP4, with MTP on.
+- **Routine work.** Dependency management, issue triage, local cleanups, generic automation. All very doable with a local model.
+- **Study material.** Same. [Denote Web](https://github.com/denote-io/denote-web) summarizes YouTube videos and web pages with a local model and saves the notes in [Denote](https://denote.synctune.it).
 - **Hard tasks offline, or overnight.** DeepSeek 1214.
 - **Research.** Opus. Or Nano with web search, if it has to stay local.
 - **Big refactors and long agent runs.** Opus.
 
-Qwen isn't bad, it just has no job here. It's about as fast as Nano and behind it on everything in that table except raw accuracy.
+Qwen isn't bad, it just has no job here. It's about as fast as Nano and behind it on every benchmark above except raw accuracy.
 
-[TODO(Matteo): does this match how you work? Which of your own tasks would you actually move to a local model?]
+Local models can help, but for speed of execution and proper engineering work you still need a frontier model, with a high level of reasoning too. That doesn't mean everything needs GPT-6.3 Astra or Fable 5.2. Opus 5.5 and GPT-6.2 Sol do great at most tasks without much re-prompting. In February I was prompting 10 times for a simple change, which is very funny to think about now.
 
-To try Nano you need a Mac with Xcode's command line tools, the Hugging Face CLI and 55 GiB of disk. I put this together from the docs and haven't run it yet:
+## The boring reason: money
+
+If the routine stuff runs on my laptop, I can probably get away with a cheap subscription from Anthropic or OpenAI and save some money at the end of the day.
+
+The part that makes this practical is [Moguri](https://moguri.synctune.it), the harness I built for coding agents. I can use any of my personal subs or a local model without changing my workflow. I keep the session data, I send as little as possible to the model providers, and I even get additional telemetry for myself.
+
+## How to try Nano
+
+You need a Mac with Xcode's command line tools, the Hugging Face CLI and 55 GiB of disk. I put this together from the docs and haven't run it yet:
 
 ```bash
 git clone https://github.com/antirez/ds4.git
@@ -148,5 +198,7 @@ DwarfStar calls itself beta quality, and Nano is a preview. Read [the license](h
 ## So, was the RAM a waste?
 
 No. A model that fits in less than half of my memory, writes at 80 tokens per second and admits when it doesn't know something is useful. It's just not Opus.
+
+Sure, if I had infinite tokens I wouldn't even think about this. But that doesn't last forever, and when the AI bubble bursts I'll look back at this choice with a pinch of pride, and some thankfulness towards my past self.
 
 Numbers checked on December 19, 2026. They'll be old by the time you read them.
