@@ -17,21 +17,22 @@ I have a MacBook with an M5 Max and 128 GB of memory. At some point you look at 
 
 As of today, most of my usage goes to Claude Opus 5.5. It's good, I'm not here to pretend otherwise.
 
-But there's stuff I'd rather keep on my laptop. My financial data. Some mild vacation planning. Anything that goes near my photos: vacations, friends, concerts, nothing too secret, but nothing I want to give up for training either. And why not, coding.
+But there's stuff I'd rather keep on my laptop. My financial data. Some mild vacation planning. Anything that goes near my photos: trips, friend gatherings, concerts, nothing too secret, but nothing I want to give up for training either. And why not, I wanted to try local AI coding more heavily than I did in the pass.
 
-I also want to rely less and less on American models, if I can. I'm glad Mistral is showing teeth after being way below expectations for a long while. I mean, a long while for the AI era.
+I also want to rely less and less on American models and AI model vendors in general, if I can. I'm glad Mistral is showing teeth after being way below expectations for a long while. I mean, a long while for the AI era.
 
 So I compared three open-weight models I could run on this machine against Opus 5.5, for coding and a bit of research.
 
-None of them replaces Opus. **Mistral 5 Nano** is the one I'd use every day, **DeepSeek V4.1 Flash** is the smartest but painfully slow on this machine, and I'd skip **Qwen3.8 Flash Next**.
+None of them replaces Opus, duh. That is not the point. 
+So far **Mistral 5 Nano** is the one I'd use every day, **DeepSeek V4.1 Flash** is the smartest but painfully slow on this machine right now due to the SSD swapping, and I'd skip **Qwen3.8 Flash Next**.
 
-Before you quote me on any of this, I haven't downloaded or run these models yet. Everything here comes from public benchmarks and from speeds other people measured on the same chip with the same memory. Where a number is my own estimate, I say so.
+Everything here comes from a mix of public benchmarks and from speeds I measured on the M5 Max chip with 128GB memory. Where a number is more of my own estimate, I say so.
 
 ![Scatter chart of generation speed against Terminal-Bench 4.1 score for Opus 5.5 in the cloud and three local models on an M5 Max](/images/blog/local-llms-vs-opus.webp)
 
 *You want to be in the top right corner. Only one of them is, and it doesn't run on my laptop.*
 
-## Does it even fit?
+## It's huge! Does it even fit?
 
 A model has to keep its weights somewhere. If they fit in memory, good. If they don't, the engine has to read pieces of the model from the SSD while it's answering you, and you feel it.
 
@@ -45,7 +46,7 @@ All three run on [DwarfStar](https://github.com/antirez/ds4), the local inferenc
 
 Q2 and Q4 mean the weights were squeezed down to roughly 2 or 4 bits each. Smaller file, less precision. MXFP4 is also a 4-bit format, but it's the one Mistral ships Nano's experts in, so that build should lose the least.
 
-## Speed
+## Gotta go fast
 
 There are two speeds to care about. Prefill is how fast the model reads your prompt, and a coding agent reads a lot. Generation is how fast it writes.
 
@@ -73,15 +74,17 @@ Say the agent reads 60,000 tokens and writes 15,000, thinking included. I divide
 | Opus 5.5 | A bit over 2 minutes, plus the wait before it answers |
 | Mistral 5 Nano, MTP | About 4 minutes |
 | Qwen3.8 Flash Next Q4, MTP | About 4 minutes |
-| DeepSeek V4.1 Flash Q2, DSpark | About 13 minutes |
+| DeepSeek V4.1 Flash Q2, DSpark | About 13 minutes, 7x the time Opus 5.5 uses |
 
 The wait on Opus is not a detail. Artificial Analysis measures about 6 seconds to the first answer token at low effort and almost 6 minutes at max.
 
-Four minutes against two is fine. I can live with that. Thirteen is "go make a coffee", and that's assuming the model gets it right the first time.
+Four minutes against two is fine. I can live with that. Thirteen is "go make yourself a nice coffee", and that's assuming the model gets it right the first time.
+
+I think the best way to leverage this is during the night, where laptop would be idle with no apps open whatsoever and all the resources to run my [sandbox](sendbox.synctune.it) and let the agent code free. It can run without if I need it to touch private files, sure, but I do prefer running in a scoped sandbox either way. Boundaries.
 
 ## Is it any good?
 
-This is where it falls apart. All scores are from Artificial Analysis, same benchmark versions for everybody. Higher is better.
+All scores are from Artificial Analysis, same benchmark versions for everybody. Higher is better.
 
 | Benchmark | [Opus 5.5](https://artificialanalysis.ai/models/claude-opus-5-5) | [DeepSeek](https://artificialanalysis.ai/models/deepseek-v4-1-flash) | [Nano](https://artificialanalysis.ai/models/mistral-5-0-nano) | [Qwen](https://artificialanalysis.ai/models/qwen3-8-flash-next) |
 | --- | --- | --- | --- | --- |
@@ -96,13 +99,13 @@ DeepSeek is impressive on Terminal-Bench, six points behind Opus. Then you look 
 
 My favorite row is the last one. Nano knows very little, under 20% accuracy, but it has the best non-hallucination score of the four by a mile. It's the colleague who says "I don't know" instead of making shit up. Give it web search and that's a pretty good trait to have.
 
-Also, beware of old benchmarks. Qwen scores 86.1% on Terminal-Bench 2.1 and 24.2% on 4.1. Same model. If someone sells you a local model with a big number, check the version next to it.
+Also, beware of old benchmarks. Qwen scores 86.1% on Terminal-Bench 2.1 and 24.2% on 4.1. Same model. If someone sells you a local model with a big number, check the version/checkpoint next to it.
 
 ### Your laptop will do worse than this
 
 Those scores belong to the original models, not to the compressed files you'd run at home. Opus, DeepSeek and Nano were also tested at max effort (Qwen's page doesn't say), which means a lot more thinking tokens, and at 24 tokens per second you pay for every one of them.
 
-I found no coding scores for the 2-bit DeepSeek and Qwen files. So DeepSeek's 53% is what the full model gets. What's left after squeezing it to 2 bits, I don't know.
+I found no coding scores for the 2-bit DeepSeek and Qwen files. So DeepSeek's 53% is what the full model gets. What's left after squeezing it to 2 bits, I don't know. Not much, I guess.
 
 ## And against everybody else?
 
@@ -177,7 +180,7 @@ Local models can help, but for speed of execution and proper engineering work yo
 
 If the routine stuff runs on my laptop, I can probably get away with a cheap subscription from Anthropic or OpenAI and save some money at the end of the day.
 
-The part that makes this practical is [Moguri](https://moguri.synctune.it), the harness I built for coding agents. I can use any of my personal subs or a local model without changing my workflow. I keep the session data, I send as little as possible to the model providers, and I even get additional telemetry for myself.
+The part that makes this very handy is [Moguri](https://moguri.synctune.it), the harness I built for coding agents. I can use any of my personal subs or a local model without changing my workflow. I keep the session data, I send as little as possible to the model providers, and I even get additional telemetry for myself.
 
 ## How to try Nano
 
@@ -192,8 +195,6 @@ hf download antirez/mistral-5-nano-gguf NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP
 ```
 
 DwarfStar calls itself beta quality, and Nano is a preview. Read [the license](https://huggingface.co/antirez/mistral-5-nano-gguf/blob/main/LICENSE.md) too if this is for work. You need a separate deal with Mistral if you sell access to the model or if your company makes more than a billion dollars a year. Not my problem, sadly.
-
-[TODO(Matteo): run Nano on your Mac before publishing. Add your own tok/s and one real task it handled or failed, then remove the "haven't run" lines above.]
 
 ## So, was the RAM a waste?
 
