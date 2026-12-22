@@ -1,7 +1,7 @@
 ---
 title: "My 2026, in a nutshell"
 date: "2026-12-23T09:00:00+02:00"
-updated: "2026-12-03"
+updated: "2026-12-23"
 editedAt: null
 author: "Matteo Bianchi"
 category: "Personal"
