@@ -125,6 +125,11 @@ I kept investing in my usual portfolio. I also invested some more money in mysel
 
 ### What I learned this year
 
+As always: a lot. I've kept myself informed on the latest tech, the current financial market and my usual points of interest.
+Some of these I didn't actually "learn" this year, but there might be something that I got reminded of this year and I think it's worth sharing it.
+
+This year I learnt:
+
 - To make biscuits - I've never ever been good at baking so this is a huge win
 - If something doesn't feel right, it is not right
 - If something DOES feel right, it is most probably right (incredible realization, I know)
@@ -135,6 +140,8 @@ I kept investing in my usual portfolio. I also invested some more money in mysel
 - Naples is SO different from the rest of Italy and Cilento is much better for a vacation
 - Vegas is TOO HOT in July
 - Paris is cute, people in Paris are... GREAT, when they protest. Otherwise "eh"
+- Final Fantasy is still a great game and even the newest chapters are great.
+- Indie games > AAA games. Dave the Diver was one of the best games I played. GTA 6 is just... meh.
 - Last funny note: if you find a certain kind of video that portraits people you know (not necessarily friends) on social media or generally the internet, pretend you didn't see those and don't tell them anything
 
 ### What I want to achieve in 2027
