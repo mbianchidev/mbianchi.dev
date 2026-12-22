@@ -105,9 +105,9 @@ Longer vacations was a habit I wanted to keep and I kept those steady. I still w
 - **Go to (fewer) conferences and travel (less) ✅**
 Oh I did it and it helped keeping me sane.
 I still went at KubeCon EU and I might be coming to Barcelona too, if my job needs me there. Yes, it is very close to Kubernetes and to Open Source, little hint! Still very valid golden rules from last year: 
-1. If you see me at a conference, no you didn’t. I'm a ghost.
-2. I exclusively want to chat work stuff. No politics, no drama, no nothing. I don't wanna know, thanks.
-3. If we are (OSS) friends, you (may) have my number, we (can) hang out aside from the conf(s) areas, but don't expect me to join the whatever parties, sorry!
+  - If you see me at a conference, no you didn’t. I'm a ghost.
+  - I exclusively want to chat work stuff. No politics, no drama, no nothing. I don't wanna know, thanks.
+  - If we are (OSS) friends, you (may) have my number, we (can) hang out aside from the conf(s) areas, but don't expect me to join the whatever parties, sorry!
 - **Start planning to move out of the Netherlands in 2028 ✅**  
 I did visit my future country/city, started exploring the housing market (ugh), I practiced the language a little, and I did a bunch of research about taxes and bureaucracy. Good job me!
 - **Get fit(ter) 🟡**  
