@@ -62,7 +62,7 @@ The second half of the year, I spent grieving my old self after another failed r
 
 I (basically) got myself a promotion — or rather a diagonal move — after 11 months at the new gig. 
 Despite all the *“Oh no, you cannot move that fast in big tech!”*  
-Take this is my *“Shut the fuck up, cunt. Yes you can.”*
+Take this as my *“Shut the fuck up, cunt. Yes you can.”*
 
 I know I should be happy about it, but I’m definitely not. Not yet, at least.
 
@@ -187,7 +187,7 @@ If you’ve made it this far, thank you for reading. I hope something in this po
 
 One last self ad: I’d love to help you on your tech career journey, if you need that little push: [**book a session with me on MentorCruise →**](https://mentorcruise.com/mentor/matteobianchi/)
 
-Find all of my links 👉 [**here**](https://github.com/copilot/c/37bd82f5-ae44-4931-8e8e-b799fb06943d#).
+Find all of my links 👉 [**here**](https://mbianchi.dev/links).
 
 That’s all for now and *probably* until end of 2026. *Ciao!*
 
