@@ -82,7 +82,7 @@ On top of the DAW, I'm working on a VST for my fellow screamers called ScreamFor
 
 I've been to many more concerts than last year, or so it feels like, I'll count them more precisely later on and let you know below.
 
-### Social life, health and whatnot
+### Life, health and whatnot
 
 Time for a full checkup. Or not. I don't like hospitals and the healthcare system in the Netherlands fucking sucks compared to Italy. Never thought I'd miss that.
 
