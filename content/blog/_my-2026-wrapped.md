@@ -28,7 +28,7 @@ If not, that's fair, you do you bud.
 
 ### News flash: I've quit GitHub. 
 
-![Me (Matteo Bianchi) speaking at a conf in a black Chelsea Grin T-shirt raising one fist, in a youtube-style thumbnail for a video called: I quit GitHub.](/images/blog/body/my-2026-wrapped.webp)
+![Me (Matteo Bianchi) speaking at a conf in a black Chelsea Grin T-shirt raising one fist, in a youtube-style thumbnail for a video called: I quit GitHub.](/images/blog/my-2026-wrapped.webp)
 
 We end the year with a bomb, we start the blog with it.
 
