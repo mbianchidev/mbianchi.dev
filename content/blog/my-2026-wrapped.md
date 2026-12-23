@@ -1,6 +1,6 @@
 ---
 title: "My 2026, in a nutshell"
-date: "2026-12-23T09:00:00+02:00"
+date: "2026-12-23T13:10:00+02:00"
 updated: "2026-12-23"
 editedAt: null
 author: "Matteo Bianchi"
@@ -18,7 +18,7 @@ At least to me.
 
 Welcome to my usual “year in review” blog. Like the Spotify wrapped but without the horrendous war-friendly founder, the latest layoff and such.
 
-_p.s. did you know you can migrate off Spotify to YouTube music (yes I know, Google) or Tidal (which pays artists like me way better!) - how? With [Open Playlist Engine](https://op-engine.synctune.it/) (implementation of the [Open Playlist Standard](https://open-playlist.synctune.it/)) - and yes this was a self ad.
+_p.s. did you know you can migrate off Spotify to YouTube music (yes I know, it's Google's) or Tidal (which pays artists like me way better!) - how? With [Open Playlist Engine](https://op-engine.synctune.it/) (implementation of the [Open Playlist Standard](https://open-playlist.synctune.it/)) - and yes this was a self ad.
 
 If you’re new here, let me explain: every year, I commit to sharing my experiences, wins, and failures in public. 
 Why? Because I believe transparency helps me grow and holds myself accountable.
@@ -156,3 +156,17 @@ Time to look forward. Here’s what’s on my list for the next chapter of this 
 - **Complete the de-googling process** - I started moving out slowly in 2025, raised the bar in 2026 and plan to be fully off google in 2027, aside from some retro-compatibility items like my work-ish email, probably some of the email addresses I use for shopping, YouTube and Google Maps (for reviews). I have already switched browser to Stainless - [stainless.synctune.it](https://stainless.synctune.it/) Chromium based but privacy focused, Drive and GDoc/GSheet are gone aside from shared documents, ads are more than gone, playlists are going to be moved on Tidal. It's a long process but it's worth it.
 - **Finish planning the move out of NL and get ready for a sunnier place** - spend some weeks there, find a suitable house to rent (or very unlikely buy)
 
+### "Just one more year"
+
+Made it to another year, a little prouder of myself than last year. A win is a win.
+
+This year was about healing and keep doing the work. Which is also [Synctune](https://synctune.it)'s motto.
+
+If you’ve made it this far, as always, thank you for reading!
+
+One last self ad: I love to help engineers on their tech career journey, if you or someone you know need that little push: book a session with me on MentorCruise.
+_I had a bunch of graduated mentees this year and I'm very proud of each of them. This is something I want to continue next year and for the years to come, being the mentor I never had feels amazing. _
+
+Anyhow, find all of my links 👉 [here](https://mbianchi.dev/links).
+
+That’s all for now. Ciao!
