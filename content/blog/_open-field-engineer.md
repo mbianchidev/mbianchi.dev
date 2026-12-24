@@ -1,10 +1,10 @@
 ---
-title: "Open Field Engineer: more fieldwork, less busywork"
-date: "YYYY-MM-DDT09:00:00+02:00"
+title: "WTF is Open Field Engineer?"
+date: "2027-03-02T09:00:00+01:00"
 editedAt: null
 author: "Matteo Bianchi"
 category: "Open Source"
-excerpt: "Open Field Engineer is an open-source workbench for pre-sales and post-sales engineers. Bring your own model, keep the evidence, and review everything before it leaves."
+excerpt: "Software engineers have an IDE, field engineers have 40 open tabs and a CRM they hate. So I built them something, and it's open source."
 image: "/images/blog/open-field-engineer.webp"
 imageAlt: "The Open Field Engineer overview page with a synthetic workspace, next steps and pre-sales and post-sales playbooks"
 tags:
@@ -13,69 +13,87 @@ tags:
   - Sales Engineering
 ---
 
-# Open Field Engineer: more fieldwork, less busywork
+Let's start from the basics.
 
-> Open Field Engineer is a personal open-source project. It isn't affiliated with or endorsed by any current or former employer, and it uses no employer code or customer data. [TODO: confirm this wording against your current and next employer's policies before publishing.]
+## WTF is a field engineer?
 
-If you've never met a field engineer, you've probably been on the other side of their demo.
+It's the engineer that talks to customers.
 
-They're the engineers who stand between a product and the people buying or running it. Before the deal they're called sales engineers, solutions engineers or solutions architects. After the deal they're customer success architects or technical account managers. The titles change every couple of years. The job doesn't.
+Before they buy, it's a Sales Engineer, or Solutions Engineer, or Solutions Architect. After they buy, it's Customer Success, support, Technical Account Manager. If they also write code for the customer then it's a Forward Deployed Engineer, which is what all the AI companies call it now because it sounds like you are going to war.
 
-They run discovery calls, build demos, design evaluations, answer RFPs with two hundred questions, write follow-ups, file tickets, carry product feedback back to engineering, and read every release note so a customer doesn't surprise them with a feature they've never heard of.
+Different titles, a lot of the same work: understand what the customer needs, show them how the product does it (or tell them that it doesn't!), help them when it breaks and then bring the feedback back to the product team, who may or may not listen.
 
-The work is deeply technical. Most of the tooling around it is a CRM, a calendar and a lot of tabs.
+The talking part is the good one: you meet people, you see a lot of different companies and you still get to play with tech. The part around it? Not so much.
 
-[TODO: your own moment. What did your week look like before this? Which part of the job made you start building, and when? One concrete scene, a specific RFP, a follow-up you forgot, a call where the context was in five places.]
+## Why did I build it
 
-## What it is
+Because sellers are lazy.
 
-[Open Field Engineer](https://github.com/open-sales-engineering/open-field-engineer) is a workbench for that job. It keeps customer work, the evidence behind it, calendars and AI drafts in one place, and it doesn't care which model provider you use.
+So I became even lazier than them, and I went so far that I made the full lap and came out on the other side with something that is actually a good software.
 
-The sidebar tells you most of the story:
+Think about it. What did we say in the last call? It's in the transcript. Did they open a ticket about it? Other tab. What about that feature they asked for, did we ship it? Changelog, or ask on Slack and hope. Then somebody needs a report and you have to put it together from five different places, and one of them is Salesforce.
 
-- **Customers.** Accounts, pipeline, engagements, next steps, follow-ups, drafts, demos, tickets and RFI/RFP answers.
-- **Product.** Product feedback, and a Release Radar for keeping up with what shipped.
-- **My work.** Private reminders, daily briefs, a work week view, career notes and memory.
-- **Events.** Recorded events, analytics and call-for-papers suggestions, for the field engineers who also end up on stage.
-- **Knowledge.** A shared Markdown note vault and private source discovery.
+Do you want a horror story about RFPs, demos or follow-ups? I won't share mine, but all of them have a little trauma attached lol.
 
-There are playbooks for both halves of the job. Pre-sales gets a discovery brief, an evaluation plan, a demo plan and an RFI answer. Post-sales gets a follow-up draft, a delivery handoff, an adoption review and a renewal brief.
+"There are a thousand AI tools for sales!" Yep, and I didn't use any of them. They are made for Sales, not for technical folks.
 
-Under the hood it's TypeScript. An Express and PostgreSQL server owns identity, credentials, integrations and background jobs. A React web client and a thin Electron desktop shell both talk to the same authenticated API. Jobs run on the server, so closing your laptop doesn't kill the research you started.
+So I made [Open Field Engineer](https://github.com/open-sales-engineering/open-field-engineer).
 
-## Bring your own model
+## What is it for
 
-Open Field Engineer works with OpenAI, Anthropic, Gemini and any OpenAI-compatible endpoint, including a local model on your own machine. It connects to Slack, GitHub, Zendesk, Salesforce and generic REST APIs, plus MCP tools.
+It's one place for all the customer stuff: calls, demos, tickets, follow-ups, RFPs, notes. You connect the tools your company already uses (Slack, GitHub, Salesforce, Zendesk and a bunch more) and AI helps you with the boring parts.
 
-[TODO: say why provider-neutral matters to you. Lock-in, cost, your customers' policies, or just stubbornness. An opinion here is better than a feature list.]
+![The Open Field Engineer overview page, showing a synthetic workspace with next steps and playbooks. All the data is made up.](/images/blog/open-field-engineer.webp)
 
-## Evidence, not vibes
+*All fake customers, don't get excited.*
 
-A lot of AI tooling for sales is very confident and very wrong. I wanted the opposite.
+You tell it what your role is and it changes based on that. If you're in pre-sales you see opportunities, if you're in customer success you see renewals, if you're a forward deployed engineer you see projects and nobody bothers you with RFPs. Lucky you.
 
-The app is strict about the difference between what happened and what a model guessed. Engagements are labeled "recorded, not inferred". The morning brief ranks your day using calls actually on your calendar, follow-ups actually due and reminders you actually set, and it shows the reason next to every score. A missing number stays unknown instead of becoming zero. My favorite rule in the docs: a calendar acceptance is not proof that you attended the meeting.
+The model is up to you: OpenAI, Anthropic, Gemini or a local one. I [like local ones](/blog/2026-ai-sucks/), as you may know, especially when there's customer data involved.
 
-Anyone who has updated a CRM on a Friday afternoon knows why that rule exists.
+And there's no methodology inside. You call your stages whatever you want.
 
-## Keep a hand on the wheel
+## Ok but is it useful?
 
-Nothing leaves without you.
+I use it for real work, so yes! I use all of it, but a lot the call notes and the prep. Let me give you some examples:
 
-- Integrations start disabled. You review the exact operations you allow before turning a connection on.
-- Every external call needs explicit approval, and changing an endpoint means re-entering its credential instead of quietly reusing it somewhere new.
-- If an API call fails, the app fails visibly. It never retries the same thing through an MCP server behind your back.
-- AI drafts are saved for review. Sending is still your job.
+- **Morning.** You get a brief with what matters today, based on your calendar, the follow-ups you owe and your reminders. It tells you why something is at the top. If you don't agree you change it and it remembers.
+- **Before a call.** It prepares you a summary with what happened before, so you don't have to scroll through three months of notes while the customer is already saying "can you hear me?".
+- **After a call.** It drafts the follow-up from your notes. A draft! You read it, you fix it, you send it.
+- **RFPs.** If you never had to fill one, imagine an Excel with hundreds of questions, half of which are the same question. It drafts the answers and shows you where it got them from.
+- **New releases.** It keeps track of what's shipping and helps you explain why a customer should care. If a date is only planned, it says planned. You don't want to be the one who said "it's coming in Q3".
+- **Performance review.** My favorite. It keeps a private list of the things you did, with proof. Because in December nobody remembers that deal you saved in March, not even you.
 
-Personal pages like reminders, career notes and memory are private to you, even inside a shared workspace. There's no analytics script, credentials are encrypted on the server, and the demo workspace is fully fictional, so you can try it without pasting in anything real.
+## It doesn't bullshit you
 
-## Why open
+I hate when AI is confident and wrong, so I've put a lot of effort into this.
 
-The [Open Sales Engineering](https://open-sales-engineering.synctune.it) site puts it better than I would: sales engineers, solutions architects and technical account teams solve different problems, but a lot of the work around those problems is the same.
+If it doesn't know a number, it says that it doesn't know. It doesn't write zero, it doesn't guess. If the source of a draft changes, it tells you that the draft is old.
 
-That shared part shouldn't be locked inside one vendor's product or one company's internal tool. [TODO: your take, a sentence or two. Why MIT, why a separate org, what you hope other field engineers do with it.]
+It even knows that accepting a calendar invite doesn't mean that you showed up at the meeting. _We've all been there, no judgment._
 
-## Where it is today
+It also doesn't do things behind your back. Everything is off by default, you choose what it can use, and when it wants to call something external it shows you exactly what it's going to send and asks first. Is it a bit annoying? Yeah. Is it better than an AI agent emailing a customer by itself at 3am? I'd say so.
 
-It's early. You run it from source with Node.js 26 and Docker Compose. There's no installer, no app store listing and no Homebrew tap yet, and some of the more ambitious features are behind explicit experimental opt-ins.
+As I [already said](/blog/2026-ai-sucks/), humans must be _the_ loop.
 
-If you do this job, clone it, create the demo workspace and [open an issue](https://github.com/open-sales-engineering/open-field-engineer/issues) for the first thing that annoys you. If you don't, now you know who's on the other side of the demo, and what they'd rather be doing.
+## Why open source
+
+First of all because I like open source, duh.
+
+But also because I bet your company has its own version of this. An internal tool, a script, a horrible spreadsheet that somebody made and that dies the day they leave. Why should everybody build the same thing over and over? Let's build it once, together.
+
+And it's a tool with your customers' data in it. You should be able to read the code and run it on your own server, without having to trust me.
+
+It's under the MIT license and it lives in its own org, [Open Sales Engineering](https://open-sales-engineering.synctune.it), because it's separate work from my usual.
+
+## Can I use it?
+
+Yes, but it's early, so expect some bugs.
+
+There's no installer yet, you have to run it from source with Node.js 26 and Docker Compose. The instructions are in the README. There's a demo workspace with fake customers so you can click around without connecting anything.
+
+Before you put real customers in there, read the [privacy page](https://github.com/open-sales-engineering/open-field-engineer/blob/main/docs/privacy.md) (your credentials are encrypted, the whole database is not, unless you set that up) and please ask your company if you can. I don't want to get you fired.
+
+If you do this job, try it and tell me what sucks. [Issues](https://github.com/open-sales-engineering/open-field-engineer/issues) are open and PRs are very welcome!
+
+Ciao!
