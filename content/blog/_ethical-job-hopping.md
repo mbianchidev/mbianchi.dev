@@ -5,8 +5,8 @@ editedAt: null
 author: "Matteo Bianchi"
 category: "Career"
 excerpt: "Can companies think about their profit and workers can't? Ask for more, and if the answer is no, hop. You can do it ethically."
-image: "TODO"
-imageAlt: "TODO"
+image: "/images/blog/ethical-job-hopping.webp"
+imageAlt: "A cartoon frog with a briefcase leaping across a pond at night, from a lily pad with one coin towards a lily pad full of coins"
 tags:
   - Compensation
   - Job Hopping

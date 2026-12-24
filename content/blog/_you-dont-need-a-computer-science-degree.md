@@ -4,8 +4,8 @@ date: "YYYY-MM-DDT09:00:00+02:00"
 author: "Matteo Bianchi"
 category: "Engineering"
 excerpt: "A (CS) degree can open doors, but it is not the only legitimate way into tech."
-image: "TODO"
-imageAlt: "TODO"
+image: "/images/blog/you-dont-need-a-computer-science-degree.webp"
+imageAlt: "Me (Matteo Bianchi) squinting with a skeptical face next to a giant question mark wearing a graduation cap"
 tags:
   - Engineering
   - Career
