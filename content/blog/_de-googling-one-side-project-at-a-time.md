@@ -25,7 +25,7 @@ Remember "don't be evil"? That has been broken for a long while.
 
 A little bit is also because of US policy, not gonna lie. What bothers me about it? Everything? Mostly, republican policies are trash, and I'm sorry for my fellow American friends that have to deal with that shit.
 
-I live in the Netherlands and most of the services I used are American. Last year somebody from Microsoft France had to answer in front of the French Senate, and they asked him if he could guarantee that the data of French citizens would never end up in the hands of the US government without France knowing. He [said no](https://www.theregister.com/2025/07/25/microsoft_admits_it_cannot_guarantee/). He also said that it never happened so far, which, ok, cool, I feel SO much better now.
+I live in the Netherlands and most of the services I used are American. In 2025 somebody from Microsoft France had to answer in front of the French Senate, and they asked him if he could guarantee that the data of French citizens would never end up in the hands of the US government without France knowing. He [said no](https://www.theregister.com/2025/07/25/microsoft_admits_it_cannot_guarantee/). He also said that it never happened so far, which, ok, cool, I feel SO much better now.
 
 "Then just use European services!"
 
@@ -106,7 +106,7 @@ Is it slow? Hell yes. The model doesn't fit in my laptop's memory, and I have 12
 
 But do I care if a dependency bump takes two minutes or twenty? Nope. I let it run on Moguri during the night, when the laptop is doing nothing anyway, and then I find the PRs open.
 
-Is it good? It messes up the big stuff. For small and medium tasks, if you describe them well, it works pretty ok. For the hard stuff I still use the big cloud models.
+Is it good? It messes up the big stuff. For small and medium tasks, if you describe them well, it works pretty ok. For the hard stuff I still use the big cloud models. I compared them properly in [this other blog](/blog/local-llms-on-a-macbook-vs-opus/).
 
 "But DeepSeek is Chinese!" Yes, and? It's a file on my disk, running on my laptop. They don't get my code, they don't get my prompts, and they can't take it away from me or raise the price. Try that with any cloud model.
 
