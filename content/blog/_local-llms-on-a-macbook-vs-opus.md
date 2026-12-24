@@ -15,7 +15,7 @@ tags:
 
 I have a MacBook with an M5 Max and 128 GB of memory. At some point you look at a machine like that and ask the obvious question: why am I still paying somebody else to run my models?
 
-For the hard stuff I still use Claude Opus 5.5. It's good, I'm not here to pretend otherwise. But most of the maintenance on my own projects now runs on DeepSeek V4.1 Flash, on this laptop.
+For the hard stuff I still use Claude Opus 5.5. It's good, I'm not here to pretend otherwise. But most of the maintenance of my side projects? That's DeepSeek V4.1 Flash, right here on this laptop.
 
 There's also stuff I'd rather keep on my laptop. My financial data. Some mild vacation planning. Anything that goes near my photos: trips, friend gatherings, concerts, nothing too secret, but nothing I want to give up for training either. And why not, I wanted to try local AI coding more heavily than I did in the past.
 
@@ -24,7 +24,7 @@ I also want to rely less and less on American models and AI model vendors in gen
 So I compared three open-weight models I could run on this machine against Opus 5.5, for coding and a bit of research.
 
 None of them replaces Opus, duh. That is not the point. 
-So far **Mistral 5 Nano** is the one I'd use when I'm waiting for an answer. **DeepSeek V4.1 Flash** is the smartest but painfully slow on this machine right now due to the SSD swapping, so it gets the maintenance work, which can wait. And I'd skip **Qwen3.8 Flash Next**.
+So far **Mistral 5 Nano** is the one I'd use when I'm waiting for an answer. **DeepSeek V4.1 Flash** is the smartest but painfully slow on this machine right now due to the SSD swapping, so I give it the boring maintenance stuff, that can wait. And I'd skip **Qwen3.8 Flash Next**.
 
 Everything here comes from a mix of public benchmarks and from speeds I measured on the M5 Max chip with 128GB memory. Where a number is more of my own estimate, I say so.
 
@@ -166,8 +166,8 @@ I'd use Q2 if I'm sitting there waiting, and MXFP4 for something that can run ov
 
 - **Finances, photos, vacation plans.** Mistral 5 Nano. It reads images too, and my files never have to leave the laptop.
 - **Small edits and scripts.** Nano again, MXFP4, with MTP on.
-- **Routine work.** Dependency management, issue triage, local cleanups, generic automation. This is where DeepSeek earns its disk space, and it's how I maintain most of my projects now.
-- **Study material.** Any of the local ones. [Denote Web](https://github.com/denote-io/denote-web) summarizes YouTube videos and web pages with a local model and saves the notes in [Denote](https://denote.synctune.it).
+- **Routine work.** Dependency management, issue triage, local cleanups, generic automation. All very doable with a local model, I maintain most of my projects like this now. With DeepSeek, slowly.
+- **Study material.** Same. [Denote Web](https://github.com/denote-io/denote-web) summarizes YouTube videos and web pages with a local model and saves the notes in [Denote](https://denote.synctune.it).
 - **Hard tasks offline, or overnight.** DeepSeek 1214.
 - **Research.** Opus. Or Nano with web search, if it has to stay local.
 - **Big refactors and long agent runs.** Opus.
@@ -198,7 +198,7 @@ DwarfStar calls itself beta quality, and Nano is a preview. Read [the license](h
 
 ## So, was the RAM a waste?
 
-No. A model that fits in less than half of my memory, writes at 80 tokens per second and admits when it doesn't know something is useful. So is a slow one that keeps my projects maintained. They're just not Opus.
+No. A model that fits in less than half of my memory, writes at 80 tokens per second and admits when it doesn't know something is useful. And a painfully slow one that takes care of my side projects is useful too. They're just not Opus.
 
 Sure, if I had infinite tokens I wouldn't even think about this. But that doesn't last forever, and when the AI bubble bursts I'll look back at this choice with a pinch of pride, and some thankfulness towards my past self.
 

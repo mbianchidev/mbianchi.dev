@@ -1,10 +1,10 @@
 ---
-title: "De-googling, one side project at a time"
+title: "Breaking up with Google (and every other vendor)"
 date: "YYYY-MM-DDT09:00:00+02:00"
 editedAt: null
 author: "Matteo Bianchi"
 category: "Open Source"
-excerpt: "I built a browser without Google in it, then kept going. What I self-host, what I still pay for, and how a model on my own laptop maintains most of it."
+excerpt: "I'm moving off Google and I'm self-hosting whatever makes sense. Here's what I use, what I built and what I still happily pay for."
 image: "/images/blog/stainless-cover.webp"
 imageAlt: "The Stainless logo, a brushed-steel S on a black rounded square"
 tags:
@@ -13,117 +13,122 @@ tags:
   - Open Source
 ---
 
-# De-googling, one side project at a time
+I started moving out of Google in 2025, slowly. In 2026 I got a bit more serious about it and the plan is to be fully out in 2027.
 
-I have a browser with no Google services in it. It's built from source code that Google mostly writes, which tells you how this whole de-googling thing goes.
+Well, almost fully. We'll get to that.
 
-It started with Google, but it isn't really about Google anymore. I want to depend less and less on any single vendor. When it makes sense, I'd rather run the thing myself.
+I already wrote a couple of lines about it in my [2026 wrapped](/blog/my-2026-wrapped/) but it deserves its own blog, because in the meantime it stopped being only about Google. I don't want to depend on _any_ vendor if I can avoid it.
 
-> **TODO(Matteo):** What was the actual moment? An account scare, a product they killed, a price change, a privacy popup too many. One real scene here is worth more than the whole next section.
+## Why though?
 
-## Why bother
+A little bit is because of US policy, not gonna lie. I live in the Netherlands and most of the services I used are American. Last year somebody from Microsoft France had to answer in front of the French Senate, and they asked him if he could guarantee that the data of French citizens would never end up in the hands of the US government without France knowing. He [said no](https://www.theregister.com/2025/07/25/microsoft_admits_it_cannot_guarantee/). He also said that it never happened so far, which, ok, cool, I feel SO much better now.
 
-A little bit of it is US policy. A good part of my digital life sits with American companies, under American law. Last year a Microsoft France executive was asked in the French Senate whether he could guarantee that French citizens' data would never go to the US government without France agreeing to it. [His answer](https://www.theregister.com/2025/07/25/microsoft_admits_it_cannot_guarantee/) was "No... I cannot guarantee that". He added that it has never happened. Good, but that's a track record and not a guarantee.
+"Then just use European services!"
 
-The usual advice is to go buy European. I don't think that solves it. A European company can get acquired, change its terms, double the price or shut down like everybody else. It can also be told what to do by a government, just a closer one. A different flag on the invoice still leaves me with an invoice and somebody else holding my stuff.
+Eeeeh. I'm European and I would love to, but why should I trust a company just because it's closer to my house? They can get bought, they can change their pricing, they can shut down, they can start doing shady stuff with my data. An EU flag on the website is not a guarantee of anything.
 
-> **TODO(Matteo):** Name the EU case that makes you say this, if you want one. Without it, this paragraph is your general opinion and it reads that way.
+> **TODO(Matteo):** if you have a specific EU vendor or story in mind, drop it here.
 
-So the question I ask is what happens to me if this company changes its mind tomorrow. For a lot of things the answer is "I'd be annoyed for an hour". For my notes and my family photos, I don't want to find out.
+So my rule is quite simple: if it makes sense to self-host it, I self-host it. If it doesn't, I pay somebody and I sleep well.
 
-## Start with the browser
+## Step one: the browser
 
-The browser sees everything you do online, so let's start there.
+I built a browser. Yes, really.
 
-Chromium is open source. Chrome is Chromium plus a long list of Google services: account sync, Safe Browsing, Translate, cloud speech recognition, experiments that can change how your browser behaves without an update, advertising APIs, metrics.
+It's called [Stainless](https://stainless.synctune.it), it's based on Chromium and it's what I use now instead of Chrome.
 
-[Stainless](https://stainless.synctune.it) is Chromium for Apple Silicon Macs with those services removed at build time. No Google sign-in, no sync, no remote experiments. Search falls back to DuckDuckGo until you pick something else, and Stainless adds no telemetry of its own.
+If you don't know the difference: Chromium is the open source part, Chrome is Chromium + a ton of Google stuff on top. Your account, sync, Translate, metrics, ads things, experiments they can turn on and off without even asking you. Stainless is Chromium without all of that. No Google login, no sync, no telemetry. If you don't pick a search engine you get DuckDuckGo.
 
-You pay for that, and I'd rather show you the bill up front.
+_Yes, Chromium is mostly made by Google. I know. I'm not going to write a browser engine from scratch, I also have a life (allegedly)._
 
-- **No Google Safe Browsing.** Stainless blocks domains from two public threat lists, and the matching happens on your Mac. It can't scan your downloads or recognize a phishing page that went up ten minutes ago.
-- **No Widevine and no proprietary codecs.** So no Netflix. Given what I [wrote about Netflix](https://www.mbianchi.dev/blog/how-netflix-is-k-lling-itself/), I'll survive.
-- **It's a preview.** Builds are unsigned, Apple Silicon only, and verified only on macOS 26.6.
-- **Updates come from GitHub.** They're checked against a SHA-256 over HTTPS, which is weaker than signed updates.
+Now, the bad news, because there's always some:
 
-The [full list](https://github.com/stainless-browser/stainless/blob/main/docs/degoogling.md) says what was removed and what you lose with each piece.
+- **No Google Safe Browsing.** That's the thing that shows you the big red page when a website is dangerous. Stainless has its own block lists and checks them on your Mac, but it won't scan your downloads and it won't catch a phishing website that was born 10 minutes ago. So, use your brain.
+- **No Netflix**, because there's no DRM support. I already told you [what I think about Netflix](/blog/how-netflix-is-k-lling-itself/), so no big loss here.
+- **Only for Macs with Apple Silicon**, and only tested on macOS 26.6 for now.
+- **It's still a preview.** The app is not signed, so macOS is going to complain when you open it the first time.
 
-> **TODO(Matteo):** Is Stainless your daily browser today, and is Chrome still installed? Also answer the obvious question in your own words: why not Firefox, Brave or ungoogled-chromium?
+The full list of what is gone is [here](https://github.com/stainless-browser/stainless/blob/main/docs/degoogling.md).
 
-## Then everything else
+> **TODO(Matteo):** everyone will ask why not Brave, Firefox or ungoogled-chromium. Two lines from you.
 
-Once you've compiled a browser to avoid a login button, your sense of proportion is gone. These are all public, and most of them exist because I didn't want to hand a file or a subscription to somebody.
+## Then I got carried away
 
-| What I need | What I built | What I'd use otherwise |
-| --- | --- | --- |
-| Notes | [Denote](https://denote.synctune.it) | A hosted notes app |
-| Containers and local apps | [Porto](https://porto.synctune.it) | Docker Desktop, OrbStack, Portainer |
-| Coding agents | [Moguri](https://moguri.synctune.it) | Each vendor's own agent app |
-| Sandboxes for those agents | [SendBox](https://github.com/sendbox-dev/sendbox) | A hosted sandbox |
-| PDFs | [PDF Tools](https://github.com/mbianchidev/pdf-tools) | A website I'd have to upload contracts to |
-| Images | [img tools](https://github.com/mbianchidev/img-tools) | Same, with pictures |
-| LaTeX | [LaTeX Editor](https://github.com/mbianchidev/latex-editor) | Overleaf |
-| Splitting songs into stems | [Track2stem](https://github.com/mbianchidev/track2stem) | Moises |
-| Converting audio | [AnyTrack Converter](https://github.com/mbianchidev/anytrack-converter) | A site with eleven fake download buttons |
+Google Drive, Docs and Sheets are gone too, aside from the documents other people share with me. My playlists are moving to Tidal, which also pays artists (like me!) way better. For that I made [Open Playlist Engine](https://op-engine.synctune.it/), it moves your playlists from one service to another.
 
-Denote is the one that explains the idea best. My notes are Markdown files in a folder. There's no account. If I want them on another device, [Denote Sync](https://github.com/denote-io/denote-sync) encrypts everything end to end and uses storage I pick. If I stop working on Denote tomorrow, I still have a folder of Markdown files, and any text editor opens it.
+And then there's all the rest. I've built a bunch of stuff, with AI mostly, so I don't have to upload my files to random websites or pay yet another subscription:
 
-That's my test for all of this. When the app dies, do I keep my stuff?
+- **[Denote](https://denote.synctune.it)** - My notes. It's just Markdown files in a folder, no account needed. If you want sync, it's end-to-end encrypted and you pick where it goes.
+- **[Porto](https://porto.synctune.it)** - Runs all my local and self-hosted apps. Think Docker Desktop, OrbStack and Portainer, but free and in one place.
+- **[Moguri](https://moguri.synctune.it)** - My harness for coding agents, works with any model. More on this one in a bit.
+- **[SendBox](https://github.com/sendbox-dev/sendbox)** - A sandbox for said agents, because I don't want them to roam around free on my laptop.
+- **[PDF Tools](https://github.com/mbianchidev/pdf-tools)** and **[img tools](https://github.com/mbianchidev/img-tools)** - Have you ever uploaded your ID to the first "merge pdf free" result on Google? Yeah. Don't.
+- **[LaTeX Editor](https://github.com/mbianchidev/latex-editor)** - Overleaf, but it's yours.
+- **[Track2Stem](https://github.com/mbianchidev/track2stem)** - Splits a song into vocals, drums, bass and so on. Like Moises, without limits.
+- **[AnyTrack Converter](https://github.com/mbianchidev/anytrack-converter)** - Converts any audio file, without the 12 fake download buttons.
 
-## Porto runs it
+All open source. You can find more [here](https://synctune.it/projects).
 
-Self-hosting gets boring after the third app. Everything has its own ports, its own start command, its own logs, and you forget how all of it works right before you need it.
+Are they as polished as the commercial ones? No. Do they do what I need? Yes, and if they don't I can fix them, that's the beauty of it.
 
-[Porto](https://github.com/porto-containers/porto) is where I put that mess. It runs containers, Compose stacks, Kubernetes clusters, VMs and plain local apps from one place. It can share an app with my other devices over Tailscale, without opening anything to the internet. And yes, Tailscale is a vendor. We'll get there.
+What I care about is that if I get bored of one of these tomorrow, I still have my files. My notes are Markdown, I can open them with anything.
 
-It doesn't pretend to be more than it is, either. The README says it's for local development and experimentation, not for production. For a homelab that only has to disappoint me, that's fine.
+## Porto keeps it all together
 
-## The part I didn't expect: the maintenance is local too
+The problem with self-hosting is that after a while you have 10 apps, each one with its port, its way to start and its logs, and you don't remember anything about any of them. Then one breaks and you have to study your own homelab from scratch.
 
-I built most of this software with AI. That leaves a rather large hole in the plan. If I drop Google and then need an American AI subscription to fix every bug in the replacement, I've only moved the dependency.
+That's why I made [Porto](https://github.com/porto-containers/porto). Containers, Docker Compose, Kubernetes clusters, VMs, normal apps: it starts them, stops them, shows me the logs. If I need one of my apps from another device it can share it through Tailscale, without putting it on the internet.
 
-So I now do most of the maintenance with a model running on my own machine. There are four pieces.
+_And yes, Tailscale is also a vendor. Shhh._
 
-- **DeepSeek V4.1 Flash** is the model. The weights are open and they're on my disk.
-- **[ds4](https://github.com/antirez/ds4)** is the inference engine that runs it. It's by antirez, the guy who made Redis.
-- **Porto** is the orchestrator. Its Inference page downloads the model, picks the settings, starts and stops ds4, and checks that the model really answers.
-- **Moguri** is where I work. It runs the coding agent, asks before running shell commands by default, and treats the local model like any other provider.
+It's not made for production, it says so in the README. It's for your laptop and your homelab.
 
-```text
-Moguri  ->  Porto  ->  ds4  ->  DeepSeek V4.1 Flash
-(agent)     (runs it)  (engine)  (weights on my SSD)
-```
+## Ok but who maintains all this stuff?
 
-All of it stays on `127.0.0.1`. Porto's job is to make sure there's a model there to talk to.
+Good question. AI.
 
-It's not magic, and it's not fast. The model is bigger than my laptop's memory, so ds4 streams parts of it from the SSD while it works. In [a compatibility test from November](https://github.com/moguri-dev/moguri/blob/main/docs/architecture/ds4-compatibility.md), one small task where the agent had to write a single file took about two minutes. A cloud model would be done before I finished reading the prompt back.
+But hold on, if I leave Google and then I need an American AI company to keep all of my software alive, what's the point? I just moved the problem.
 
-But dependency bumps, small fixes and issue triage don't need to be fast. They need to get done. And nobody can deprecate the model, raise its price or read what I send it.
+So now I maintain most of it with local AI. On my MacBook, no subscription, no API key. This is the setup:
 
-> **TODO(Matteo):** Add one real job the local model did recently, how long it took, and one it failed at.
+- **The model** is DeepSeek V4.1 Flash. Open weights, I downloaded it and it's mine.
+- **The engine** that runs it is [ds4](https://github.com/antirez/ds4), made by antirez, the guy who made Redis (and a fellow Italian, forza).
+- **Porto** takes care of the engine. It downloads the model, starts it, stops it and checks that it's actually answering. No need to remember 15 different flags.
+- **Moguri** is what I actually use. I open it, I pick the local model instead of a cloud one, I tell the agent what to do.
 
-Yes, DeepSeek is a Chinese company. I'm not trusting the company with anything, though. The file is on my disk and the server only listens on my machine. They could disappear tomorrow and my copy would keep working.
+That's it.
 
-## What I don't self-host
+Is it slow? Hell yes. The model doesn't fit in my laptop's memory, and I have 128 GB of it, so it keeps reading from the SSD. In [one of the tests](https://github.com/moguri-dev/moguri/blob/main/docs/architecture/ds4-compatibility.md) I ran in November it took two minutes to write one single file. TWO MINUTES.
 
-I'm not going to live in a cabin.
+But do I care if a dependency bump takes two minutes or twenty? Nope. The best thing is to let it run during the night, when the laptop is doing nothing anyway. For the hard stuff I still use the big cloud models, I wrote more about it in another blog.
 
-**Email.** I pay a provider. Running a mail server means spending your evenings convincing other mail servers that you're not a spammer, and the prize for winning is email.
+> **TODO(Matteo):** link the "128 GB of RAM" post once it's out. And add one thing the local model did well and one it completely messed up, those are always fun to read.
 
-**DNS and domains.** Same story. It has to work when everything I run at home is down, so it can't live at home.
+"But DeepSeek is Chinese!" Yes, and? It's a file on my disk, running on my laptop. They don't get my code, they don't get my prompts, and they can't take it away from me or raise the price. Try that with any cloud model.
 
-**Anything that needs an SLA.** If somebody else depends on it, or if I'd lose money when it breaks, I pay for a service. An SLA means that at 3am it's somebody else's problem. My homelab's SLA is me, and I'm asleep.
+## What I do NOT self-host
 
-**Whatever isn't easy to host.** If running it takes more care than the thing is worth to me, I use the hosted version and move on.
+I'm not crazy (debatable). Some things are just not worth it.
 
-For my own notes, my family photos and my homelab, I go for software I run myself, and mostly software I built with AI. If it breaks I'm the only one who gets annoyed, and I know who to complain to.
+- **Email.** I pay for it. Hosting your own email is a full-time job where you beg Gmail to not put you in spam.
+- **DNS and domains.** Same. If my homelab goes down I still want those to work.
+- **Anything that needs an SLA.** If something has to be up, I pay for a service and it's their problem, not mine. I'm not going to be on-call for myself.
+- **Anything that is a pain to host.** Life is short.
 
-Please back it up, though. Self-hosted photos without a backup in another place are worse than Google Photos. Google at least has more than one disk.
+And from Google I'm keeping YouTube, Maps (I like leaving reviews) and some old email addresses that I use for work-ish stuff and shopping. Told you, almost fully.
 
-## Still not independent
+For the rest, so my notes, the family photos, the homelab? I go for software I built, mainly with AI. If it breaks, the only customer complaining is me.
 
-The code for all of this is on GitHub, which belongs to Microsoft. Stainless ships its updates from there. The browser is built from code that Google mostly writes. I work on a Mac. Tailscale, as promised.
+One serious thing though: **do your backups**. If you move your family photos out of Google Photos to a single disk in your living room, you didn't de-google, you just made it easier to lose them all.
 
-I'm not free of vendors and I don't expect to be. I just moved the things I care about most to a place where nobody can cancel them, and I kept paying for the ones where paying makes sense.
+## Am I free now?
 
-If you want to try it, don't start by compiling Chromium. Pick one thing you'd hate to lose, get it into a format you can open without the app, and put it on a disk you own. You can do that this weekend, and you don't need any of my software for it.
+LOL, no.
+
+My code is still on GitHub, which is Microsoft, and I [just quit GitHub](/blog/my-2026-wrapped/), so you can see the irony. I'm writing this on a Mac.
+
+You can't get rid of every vendor and I don't think you should even try. I just want to be the one who decides which ones, and to be able to leave when they start to suck. Because at some point they all do.
+
+If you want to start, don't start by compiling Chromium, please, learn from my mistakes. Start from your notes, or your photos. Something you'd be really sad to lose.
+
+Ciao!
