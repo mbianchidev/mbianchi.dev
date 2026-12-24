@@ -100,7 +100,7 @@ It's not magic, and it's not fast. The model is bigger than my laptop's memory, 
 
 But dependency bumps, small fixes and issue triage don't need to be fast. They need to get done. And nobody can deprecate the model, raise its price or read what I send it.
 
-> **TODO(Matteo):** Add one real job the local model did recently, how long it took, and one it failed at. Also check this against the "128 GB of RAM and I still can't replace Opus" draft. That one says you haven't run these models yet and that most of your usage is Opus, so one of the two needs an update before either goes out.
+> **TODO(Matteo):** Add one real job the local model did recently, how long it took, and one it failed at.
 
 Yes, DeepSeek is a Chinese company. I'm not trusting the company with anything, though. The file is on my disk and the server only listens on my machine. They could disappear tomorrow and my copy would keep working.
 
