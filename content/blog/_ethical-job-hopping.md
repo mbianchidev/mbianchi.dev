@@ -6,7 +6,7 @@ author: "Matteo Bianchi"
 category: "Career"
 excerpt: "Can companies think about their profit and workers can't? Ask for more, and if the answer is no, hop. You can do it ethically."
 image: "/images/blog/ethical-job-hopping.webp"
-imageAlt: "A cartoon frog with a briefcase leaping across a pond at night, from a lily pad with one coin towards a lily pad full of coins"
+imageAlt: "Pixel art video game: a frog in a red tie jumps between lily pads with growing piles of coins. The screen says Job 3-1, Notice 30 days, Press start to resign"
 tags:
   - Compensation
   - Job Hopping

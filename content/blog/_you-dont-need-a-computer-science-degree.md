@@ -5,7 +5,7 @@ author: "Matteo Bianchi"
 category: "Engineering"
 excerpt: "A (CS) degree can open doors, but it is not the only legitimate way into tech."
 image: "/images/blog/you-dont-need-a-computer-science-degree.webp"
-imageAlt: "Me (Matteo Bianchi) squinting with a skeptical face next to a giant question mark wearing a graduation cap"
+imageAlt: "Me (Matteo Bianchi) in black and white, hand on chin, in front of a blackboard: any degree is crossed out as optional, study plus practice equals hired, maybe"
 tags:
   - Engineering
   - Career

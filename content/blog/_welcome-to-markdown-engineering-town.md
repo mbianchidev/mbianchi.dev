@@ -5,7 +5,7 @@ author: "Matteo Bianchi"
 category: "AI"
 excerpt: "Markdown still documents software. Now it also tells coding agents how to work, where to look, what not to touch, and when to stop."
 image: "/images/blog/welcome-to-markdown-engineering-town.webp"
-imageAlt: "A green road sign written in raw Markdown: Welcome to Markdown Engineering town, population 1 human and 64 agents, CI is green"
+imageAlt: "A steampunk town with smokestacks and small robots carrying .md files. A green sign in raw Markdown says Welcome to Markdown Engineering town, population 1 human and 64 agents"
 tags:
   - AI
   - Engineering
