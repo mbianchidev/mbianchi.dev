@@ -21,13 +21,15 @@ I already wrote a couple of lines about it in my [2026 wrapped](/blog/my-2026-wr
 
 ## Why though?
 
-A little bit is because of US policy, not gonna lie. I live in the Netherlands and most of the services I used are American. Last year somebody from Microsoft France had to answer in front of the French Senate, and they asked him if he could guarantee that the data of French citizens would never end up in the hands of the US government without France knowing. He [said no](https://www.theregister.com/2025/07/25/microsoft_admits_it_cannot_guarantee/). He also said that it never happened so far, which, ok, cool, I feel SO much better now.
+Remember "don't be evil"? That has been broken for a long while.
+
+A little bit is also because of US policy, not gonna lie. What bothers me about it? Everything? Mostly, republican policies are trash, and I'm sorry for my fellow American friends that have to deal with that shit.
+
+I live in the Netherlands and most of the services I used are American. Last year somebody from Microsoft France had to answer in front of the French Senate, and they asked him if he could guarantee that the data of French citizens would never end up in the hands of the US government without France knowing. He [said no](https://www.theregister.com/2025/07/25/microsoft_admits_it_cannot_guarantee/). He also said that it never happened so far, which, ok, cool, I feel SO much better now.
 
 "Then just use European services!"
 
-Eeeeh. I'm European and I would love to, but why should I trust a company just because it's closer to my house? They can get bought, they can change their pricing, they can shut down, they can start doing shady stuff with my data. An EU flag on the website is not a guarantee of anything.
-
-> **TODO(Matteo):** if you have a specific EU vendor or story in mind, drop it here.
+Eeeeh. A vendor is a vendor. They mostly have revenue at heart, not my interest or my wellbeing, and an EU flag on the website doesn't change that.
 
 So my rule is quite simple: if it makes sense to self-host it, I self-host it. If it doesn't, I pay somebody and I sleep well.
 
@@ -36,6 +38,10 @@ So my rule is quite simple: if it makes sense to self-host it, I self-host it. I
 I built a browser. Yes, really.
 
 It's called [Stainless](https://stainless.synctune.it), it's based on Chromium and it's what I use now instead of Chrome.
+
+Why not one of the thousand that already exist? Brave is from a guy that I don't like (understatement). Firefox is meh. I considered LibreWolf. Then I decided to just give it a shot and build one with AI, as it was a good benchmark to understand if models were good enough for that.
+
+They are. Since a couple of generations, actually.
 
 If you don't know the difference: Chromium is the open source part, Chrome is Chromium + a ton of Google stuff on top. Your account, sync, Translate, metrics, ads things, experiments they can turn on and off without even asking you. Stainless is Chromium without all of that. No Google login, no sync, no telemetry. If you don't pick a search engine you get DuckDuckGo.
 
@@ -49,8 +55,6 @@ Now, the bad news, because there's always some:
 - **It's still a preview.** The app is not signed, so macOS is going to complain when you open it the first time.
 
 The full list of what is gone is [here](https://github.com/stainless-browser/stainless/blob/main/docs/degoogling.md).
-
-> **TODO(Matteo):** everyone will ask why not Brave, Firefox or ungoogled-chromium. Two lines from you.
 
 ## Then I got carried away
 
@@ -100,9 +104,9 @@ That's it.
 
 Is it slow? Hell yes. The model doesn't fit in my laptop's memory, and I have 128 GB of it, so it keeps reading from the SSD. In [one of the tests](https://github.com/moguri-dev/moguri/blob/main/docs/architecture/ds4-compatibility.md) I ran in November it took two minutes to write one single file. TWO MINUTES.
 
-But do I care if a dependency bump takes two minutes or twenty? Nope. The best thing is to let it run during the night, when the laptop is doing nothing anyway. For the hard stuff I still use the big cloud models, I wrote more about it in another blog.
+But do I care if a dependency bump takes two minutes or twenty? Nope. I let it run on Moguri during the night, when the laptop is doing nothing anyway, and then I find the PRs open.
 
-> **TODO(Matteo):** link the "128 GB of RAM" post once it's out. And add one thing the local model did well and one it completely messed up, those are always fun to read.
+Is it good? It messes up the big stuff. For small and medium tasks, if you describe them well, it works pretty ok. For the hard stuff I still use the big cloud models.
 
 "But DeepSeek is Chinese!" Yes, and? It's a file on my disk, running on my laptop. They don't get my code, they don't get my prompts, and they can't take it away from me or raise the price. Try that with any cloud model.
 
@@ -110,16 +114,22 @@ But do I care if a dependency bump takes two minutes or twenty? Nope. The best t
 
 I'm not crazy (debatable). Some things are just not worth it.
 
-- **Email.** I pay for it. Hosting your own email is a full-time job where you beg Gmail to not put you in spam.
+- **Email.** I pay Proton. Proton is good.
 - **DNS and domains.** Same. If my homelab goes down I still want those to work.
 - **Anything that needs an SLA.** If something has to be up, I pay for a service and it's their problem, not mine. I'm not going to be on-call for myself.
 - **Anything that is a pain to host.** Life is short.
 
 And from Google I'm keeping YouTube, Maps (I like leaving reviews) and some old email addresses that I use for work-ish stuff and shopping. Told you, almost fully.
 
+Do I miss something? Not much. Surely not the personalized ads.
+
 For the rest, so my notes, the family photos, the homelab? I go for software I built, mainly with AI. If it breaks, the only customer complaining is me.
 
 One serious thing though: **do your backups**. If you move your family photos out of Google Photos to a single disk in your living room, you didn't de-google, you just made it easier to lose them all.
+
+Mine live in my own media server, in RAID 5, and they're backed up as an encrypted compressed file. On... Google. For now! They get a blob they can't read. In the future I'll consider renting 1 TB of S3-like storage from some cloud provider, and keep stuff there on top of my homelab.
+
+Have I self-hosted something and regretted it? Nothing so far, but I know that some stuff will happen. I'll blog about it when it does.
 
 ## Am I free now?
 

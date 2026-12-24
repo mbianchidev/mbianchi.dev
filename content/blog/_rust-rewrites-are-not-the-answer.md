@@ -25,9 +25,9 @@ On October 29, a bit after 2am (yes, I know), I sent this to a coding agent:
 >
 > No raft for consensus, but a faster algo
 
-A faster algo. Which one? No idea. Faster than what, and why is the current one slow? Also no idea. Great start, Matteo.
+A faster algo. Which one? I didn't say. Faster than what, and why is the current one slow? I didn't say that either. Great start, Matteo.
 
-> **TODO(Matteo):** why did you want this at 2am? One line is enough.
+Why did I do it? Just because I could!
 
 The result is called [Etcqlite](https://github.com/mbianchidev/etcqlite), it's open source, it's about 15k lines of Rust and it is 96 times slower than etcd.
 
@@ -58,7 +58,7 @@ Here's how it went:
 | Failed requests | 6 | 0 |
 | Memory per server, at peak | under 3.3 GiB | under 25 MiB |
 
-LOL.
+LOL. I cried a little.
 
 To be fair, this is one run each, on three Linux VMs on the same Mac, and etcd had 6 failed requests so its run is not perfect either. It's not a proper scientific benchmark. But I missed the target by more than 100x, I don't think a second run was going to save me.
 
@@ -76,9 +76,9 @@ You can still [read it](https://github.com/mbianchidev/etcqlite/blob/main/docs/d
 
 All three. Written down. At 2:44am, before a single line of Rust existed.
 
-And we built it anyway! Because if you don't really know how etcd works inside, that's just another table in another markdown file that an agent spat out, and you go "yeah yeah, cool, continue".
+And I built it anyway! I just dismissed the whole list, cause it was an experiment. For SCIENCE! I knew from the start how it was going to end.
 
-That's my whole point, really. The information was there. What was missing was somebody (me) able to look at it and say "ok wait, this makes no sense, stop".
+That's fine for a silly side project at 2am. But now picture somebody who doesn't know how etcd works inside, doing the same at work, with a deadline and a manager who already announced it. For them that's just another table in another markdown file that an agent spat out. The information is there, but nobody is able to look at it and say "ok wait, this makes no sense, stop".
 
 ## So why is it slow?
 
@@ -102,17 +102,15 @@ But look at the problems I actually had:
 
 - One of the servers got killed because it ate 7.4 GiB of memory. Not a leak, every snapshot was carrying the full history of everything that ever happened. It was _designed_ like that.
 - Clients watching for changes stopped getting them, without any error. Silence.
-- OmniPaxos itself had a bug where a node that was catching up could lose data that was already confirmed. Which is THE one thing you can't do in this kind of software.
+- OmniPaxos itself had a bug where a node that was catching up could lose data that was already confirmed. Which is THE one thing you can't do in this kind of software. It's fixed, but only in the copy that lives in my repo.
 
 All of this compiled just fine. Rust protects you from a bunch of memory problems and that's great, but it can't protect you from a bad idea.
 
-> **TODO(Matteo):** that last bug is only fixed in the copy inside your repo and I found no issue about it upstream. Open one and link it here, or cut the bullet.
-
 ## "But Bun did it!"
 
-I know, I know. And it's a good example, so let's talk about it.
+I know, I know. If you ask me it was probably a showoff, not really necessary. A good marketing stunt. But they did pull it off, so let's talk about it.
 
-Bun got moved from Zig to Rust in 11 days, with 64 Claudes running at the same time. It took 5.9 _billion_ input tokens (and that's without the cached ones), about $165,000. It's all in [their blog](https://bun.com/blog/bun-in-rust), go read it, it's really good.
+Bun got moved from Zig to Rust in 11 days, with 64 Claudes running at the same time. It took 5.9 _billion_ input tokens (and that's without the cached ones), about $165,000. It's all in [their blog](https://bun.com/blog/bun-in-rust), go read it.
 
 So billions of tokens do work? Yes, if you are Jarred Sumner.
 
@@ -120,7 +118,7 @@ He wrote the first version of Bun himself, by hand, in a year, before LLMs were 
 
 Even like this, 19 things broke (all fixed now). And do you know how much faster HTTP got? Between 2.8% and 4.8%.
 
-That's with one of the best people in the world for that specific job, a six figures bill and a perfect use case for Rust. And you want a 10x because you typed "rewrite it in Rust, make it fast, make no mistakes"?
+That's with the guy who built the thing, a six figures bill and a proper use case for Rust. And you want a 10x because you typed "rewrite it in Rust, make it fast, make no mistakes"?
 
 C'mon.
 
@@ -128,7 +126,7 @@ C'mon.
 
 People brag about how many tokens they burn, like it's a good thing. It's like bragging about how much fuel you used without telling anyone where you went.
 
-> **TODO(Matteo):** how many tokens did Etcqlite take? It's not in the repo and I'm not making it up.
+Etcqlite took like half a billion tokens, or something like that. For something 96 times slower. Do I look productive to you?
 
 An agent will build whatever you ask, it's very good at that. It wrote 15k lines for me in a few days, with tests and an absurd amount of docs. It did exactly what I asked for. The problem is that I asked for something stupid.
 
@@ -143,6 +141,12 @@ So, before you rewrite something, try to answer these:
 
 If you can't answer, close the laptop and go to sleep. Especially if it's 2am.
 
+## So when is it worth it?
+
+When there's a piece that really needs Rust for memory safety, or when there are real benefits in doing a complete rewrite. A _maintained_ one, because somebody has to take care of it after the launch blog.
+
+Probably not for legacy software. Surely not for rewriting Kubernetes just because.
+
 ## Was it a waste of time?
 
 Nah. It's a side project, I can do whatever I want with those.
@@ -150,6 +154,8 @@ Nah. It's a side project, I can do whatever I want with those.
 I also have to say that, slow as it is, it's careful with the data. We ran it for six hours while freezing one of the nodes for two seconds every 3 minutes or so, and it didn't lose anything. I'll take it.
 
 But please do NOT use it in production. If you want SQLite instead of etcd there's [Kine](https://github.com/k3s-io/kine), and if you need more than one node there's [k8s-dqlite](https://github.com/canonical/k8s-dqlite). Which uses Raft, by the way.
+
+Etcqlite is dead for now. Maybe it will get another shot in the future, but I'm too busy with other projects.
 
 I'm not saying Rust sucks. I'm saying that rewriting stuff you don't understand sucks, in any language, and AI just makes it quicker.
 

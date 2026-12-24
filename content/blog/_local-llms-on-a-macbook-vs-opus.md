@@ -80,7 +80,9 @@ The wait on Opus is not a detail. Artificial Analysis measures about 6 seconds t
 
 Four minutes against two is fine. I can live with that. Thirteen is "go make yourself a nice coffee", and that's assuming the model gets it right the first time.
 
-I think the best way to leverage this is during the night, where laptop would be idle with no apps open whatsoever and all the resources to run my [sandbox](sendbox.synctune.it) and let the agent code free. It can run without if I need it to touch private files, sure, but I do prefer running in a scoped sandbox either way. Boundaries.
+I think the best way to leverage this is during the night, where the laptop would be idle with no apps open whatsoever and all the resources to run my [sandbox](https://sendbox.synctune.it) and let the agent code free. It can run without if I need it to touch private files, sure, but I do prefer running in a scoped sandbox either way. Boundaries.
+
+That's what I do already with DeepSeek on Moguri. I leave it there and I find PRs open.
 
 ## Is it any good?
 
@@ -166,7 +168,7 @@ I'd use Q2 if I'm sitting there waiting, and MXFP4 for something that can run ov
 
 - **Finances, photos, vacation plans.** Mistral 5 Nano. It reads images too, and my files never have to leave the laptop.
 - **Small edits and scripts.** Nano again, MXFP4, with MTP on.
-- **Routine work.** Dependency management, issue triage, local cleanups, generic automation. All very doable with a local model, I maintain most of my projects like this now. With DeepSeek, slowly.
+- **Routine work.** Dependency management, issue triage, local cleanups, generic automation. All very doable with a local model, I maintain most of my projects like this now. With DeepSeek, slowly. I fed some of these tasks to Nano too and it did as well as DeepSeek. Maybe slightly faster, but I didn't measure it as much.
 - **Study material.** Same. [Denote Web](https://github.com/denote-io/denote-web) summarizes YouTube videos and web pages with a local model and saves the notes in [Denote](https://denote.synctune.it).
 - **Hard tasks offline, or overnight.** DeepSeek 1214.
 - **Research.** Opus. Or Nano with web search, if it has to stay local.
@@ -180,11 +182,13 @@ Local models can help, but for speed of execution and proper engineering work yo
 
 With the routine stuff running on my laptop, I can probably get away with a cheap subscription from Anthropic or OpenAI and save some money at the end of the day.
 
+Which subscriptions would I cancel first? All the ones I can. Probably the AI ones too, if in a year we get to Opus 5.6, GPT-6.3 Astra or Gemini 4 Neon level of intelligence running locally.
+
 The part that makes this very handy is [Moguri](https://moguri.synctune.it), the harness I built for coding agents. I can use any of my personal subs or a local model without changing my workflow. I keep the session data, I send as little as possible to the model providers, and I even get additional telemetry for myself.
 
 ## How to try Nano
 
-You need a Mac with Xcode's command line tools, the Hugging Face CLI and 55 GiB of disk. I put this together from the docs and haven't run it yet:
+You need a Mac with Xcode's command line tools, the Hugging Face CLI and 55 GiB of disk. I've run these commands on another machine, similar to mine, and it works well:
 
 ```bash
 git clone https://github.com/antirez/ds4.git
@@ -198,7 +202,7 @@ DwarfStar calls itself beta quality, and Nano is a preview. Read [the license](h
 
 ## So, was the RAM a waste?
 
-No. A model that fits in less than half of my memory, writes at 80 tokens per second and admits when it doesn't know something is useful. And a painfully slow one that takes care of my side projects is useful too. They're just not Opus.
+No. DEFINITELY not. A model that fits in less than half of my memory, writes at 80 tokens per second and admits when it doesn't know something is useful. And a painfully slow one that takes care of my side projects is useful too. They're just not Opus.
 
 Sure, if I had infinite tokens I wouldn't even think about this. But that doesn't last forever, and when the AI bubble bursts I'll look back at this choice with a pinch of pride, and some thankfulness towards my past self.
 

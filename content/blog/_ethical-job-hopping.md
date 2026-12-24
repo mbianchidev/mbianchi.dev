@@ -1,9 +1,10 @@
 ---
-title: "Job hopping is not betrayal"
+title: "Ethical job hopping"
 date: "YYYY-MM-DDT09:00:00+02:00"
+editedAt: null
 author: "Matteo Bianchi"
 category: "Career"
-excerpt: "Do the work, ask for better conditions, and leave cleanly when the answer is no."
+excerpt: "Can companies think about their profit and workers can't? Ask for more, and if the answer is no, hop. You can do it ethically."
 image: "TODO"
 imageAlt: "TODO"
 tags:
@@ -11,143 +12,86 @@ tags:
   - Job Hopping
 ---
 
-# Job hopping is not betrayal
+I am a big proponent of job hopping and, whatever people say about it, it can be done ethically.
 
-> These are my personal views. The compensation examples are general and do not describe any specific current or former employer.
+I also just did it, again. I've quit GitHub, I made a public statement about it on LinkedIn and I wrote about it in my [2026 wrapped](/blog/my-2026-wrapped/). A video (or a blog) with the details is coming soon.
 
-Why is protecting profit called good business when a company does it, but disloyalty when a worker protects their salary?
+> **Note**: these are my personal views and the examples here are general, they don't describe any specific employer of mine, current or former. Hi legal!
 
-I am a big proponent of job hopping. Not reckless hopping. Not taking a pile of money and equity from a startup, then leaving before doing any meaningful work. I mean doing the job, asking for better conditions, and moving when the answer is no.
+## How do you do it?
 
-The hop can happen after five years. It can also happen after six months. The calendar does not make the decision ethical. Your behavior does.
+Easy. You go to your current employer and you ask for an improvement. More money, a better position, more flexibility, whatever you need. Be clear about it, don't hint, nobody gets hints.
 
-The safe-sounding advice is to wait for the next review cycle or for a raise that someone will spontaneously decide to give you.
+In 99% of the cases it won't be given to you.
 
-Good luck with that.
+You know what I got when I asked? "Yes, in a few months."
 
-Ask clearly. If the answer is no, believe it and move accordingly.
+And then a few months later? "Yes, in a few months."
 
-## Six months is not a moral category
+So at that point you move accordingly. You look around, you find the right alternative, and when you have it (signed!) you tell your employer that you're leaving, with the notice that is written in your contract. You document your stuff, you hand it over, you say thanks and ciao.
 
-People get nervous when the hop happens six or twelve months after joining. Apparently, once a company hires you, an invisible loyalty clock starts ticking.
+That's it. That's the ethical part. You both respected what you signed.
 
-I do not buy it.
+## "But you've been here only 6 months!"
 
-A company takes a business risk every time it hires someone. Training is part of that risk, not a debt the employee must repay with an arbitrary number of years. If training is the only reason someone should stay, the company needs a better retention strategy.
+So?
 
-Leaving can inconvenience a team. That part is real. Document what you own, hand it over, and respect the notice in your contract.
+It doesn't matter when. 6 months, 12 months, 5 years. The important thing is that you have the skills to hop to the next job. If you wait for a salary review, or for a raise given spontaneously by the goodness of someone's heart, you are ruined!
 
-Do not stay underpaid just to protect your employer from turnover.
+"But the company invested in your training!"
 
-## Ask first, then act
+Yes, and that's a risk that companies take every time they hire somebody. It's not a loan that you have to pay back in years of your life.
 
-First, ask. Be specific about what would make you stay. Better pay, more flexibility, a different position, or a real internal career path. Give the company a fair chance to keep you.
+## Why can companies do it and workers can't?
 
-If the answer is no or postponed until some future review cycle, do not treat "maybe later" as a plan. Start looking and move accordingly.
+Job hopping is as ethically correct as it is for a company to think about its profit.
 
-When you find the right alternative, resign. Give the notice you agreed to give. Do a proper handover. Leave like a professional.
+When a company moves to a cheaper supplier it's called good business. When you move to a better paying company, you are a traitor, you have no loyalty, "nobody wants to work anymore".
 
-Job hopping is not magic. You still need skills another employer will pay for. The next offer must also beat what you would leave behind.
+C'mon.
 
-The point is not to quit for sport. The point is to stop treating waiting as a career strategy.
-
-That is not betrayal. It is the contract working as written.
-
-## A raise below inflation is a pay cut
-
-If a big company celebrates record-breaking earnings, then gives employees a yearly increase that does not match inflation, that is not a raise in real terms.
-
-[Inflation reduces purchasing power](https://www.ecb.europa.eu/mopo/strategy/html/index.en.html). Yours went down.
-
-The company had a record year. You got a pay cut with a congratulations email.
+And let's talk about the yearly raise. If the company closes a record year and you get an increase that is lower than the inflation, that's not a raise. [Inflation eats what your money can buy](https://www.ecb.europa.eu/mopo/strategy/html/index.en.html), so you got a pay cut, with a congratulations email attached.
 
 That shit is ridiculous.
 
-If the market values your work more than your employer does, nobody should be surprised when you take the market's offer.
+## Does it pay?
 
-## Big tech has a different clock
+For me it did, a lot.
 
-Big tech can add stock to the decision, and stock has its own clock.
+My best hop was actually going freelance. I went to 4 times my salary. **NET**, after taxes. How? By working mainly with non-Italian companies. _Sorry Italy, I love you, but not your salaries._
 
-Take one possible four-year grant. Suppose 25% vests after the first year, followed by 6.25% every quarter. By the end of year two, half of the grant has vested.
+I never looked back and I never regretted a single hop.
 
-For me, the period between the first and second anniversaries is a useful time to test the market. You have already earned a meaningful part of the grant. The unvested stock and any additional grants give you a concrete number to bring into the next negotiation.
+Is it going to be the same for you? I don't know. I'm one person and it went well for me, so take it as survivorship bias if you want. I've seen it work for other people around me too, in Italy, in the Netherlands, in the rest of Europe and in the US. You still need to be good at something that somebody else wants to pay for.
 
-A new employer can decide whether to compensate you for some of what you would leave behind.
+## A note for big tech people
 
-After four years, the initial grant is fully vested. There is nothing left to vest. If the refreshers are weak, that original grant is no longer a reason to stay.
+If you have stocks, do your math before leaving.
 
-This is not a universal formula. Your math changes with the stock price, refresher grants, and the actual vesting schedule. Read your grant documents and calculate the cost of leaving.
+A typical grant is over 4 years. Let's say that you get 25% after the first year and then a bit every quarter. After two years you have half of it, and that's a good moment to look around: you already got a good chunk, and you know exactly how much you'd leave on the table. That's a number you can bring to the next company, some of them will cover a part of it.
 
-Recalculate instead of assuming that staying longer is automatically the responsible choice.
+After 4 years that grant is over. If they didn't give you new stocks in the meantime, what are you staying for? The free snacks?
 
-## My career is not a dataset
+Every contract is different, so read yours.
 
-Look at [my own journey in tech](https://www.mbianchi.dev/customers/). Job hopping paid off for me.
+## So when is it NOT ethical?
 
-That is one data point, and a survivor-biased one. You are reading the story of someone for whom the strategy worked. It would be dishonest to turn my outcome into a guarantee.
+I have one case, pretty much. Leaving without having delivered something of value.
 
-Still, I am not the only person in my circle who has seen the same result.
+It's even worse if it's an early stage startup. If you take a lot of money and equity from a small company, you do nothing and then you leave, you suck. They don't have many people and they don't have much cash, and they made a big bet on you.
 
-I have watched it happen in Italy. Thankfully, Italy is not representative of every job market. I have also seen it in the Netherlands, elsewhere in Europe, and in the US.
+_Unless there's a "forza maggiore", of course. Life happens._
 
-These are different labor markets. The anecdotal pattern remained the same. Moving created opportunities that waiting did not.
+It's not about the months. Do the work, leave something good behind and then go wherever you want.
 
-This does not prove that job hopping always pays. It does make "job hopping never pays" hard to take seriously.
+## Dear companies
 
-## The one boundary I care about
+If everybody keeps leaving, it's not "this generation". It's you.
 
-Very little about changing jobs is unethical by itself. My main exception is about early stage startups.
+A company with some foresight will understand, over time, that with a high turnover they have to work to hold on to their people: salaries that get adjusted, benefits, a fair internal career path. Not pizza on Fridays.
 
-If you accept a lot of money and equity, then leave before doing any meaningful work, I consider that unethical. A startup makes a concentrated bet on each hire. One person can own an important part of the company while consuming cash the company cannot casually replace.
+Some will leave anyway and that's fine, you can also part as friends.
 
-That still does not create a debt measured in years.
+For everybody else: ask. If it's a no, or a "yes, in a few months", hop.
 
-The standard is impact. Do the work. Create some value. Then move if the job no longer works for you.
-
-For me, the ethical concern is smaller at a company large enough to absorb one departure. Even there, the basic rule remains the same. Do the job and leave cleanly.
-
-## Turnover is feedback
-
-Companies optimize for profit. Nobody expects them to keep an expensive supplier out of loyalty. Workers should be allowed to optimize their side of the contract too.
-
-If people keep leaving, the useful question is not, "What is wrong with this generation?" It is, "What does staying here offer them?"
-
-High turnover should force a company to examine what it pays and whether people can build a career there. Benefits, flexibility, and management matter too.
-
-Training people and then expecting gratitude to retain them is not a strategy.
-
-Make staying competitive.
-
-Some people will leave anyway. Fine. But if departures become a pattern, blaming job hopping only hides the message employees are already sending.
-
-Companies are allowed to protect their profit. Workers are allowed to protect their pay and working conditions.
-
-The ethical test is not how many months appear beside a company name on your CV. It is whether you did the work and left according to the agreement you signed.
-
-When you ask for better conditions and the company says no, it has made a business decision. When you accept a better offer, you are making yours.
-
-If protecting profit is not betrayal, protecting your salary is not betrayal either.
-
-
----
-
-# Ethical Job Hopping
-
-I am a big proponent of job hopping, and whatever people say about it, it can be done ethically.
-
-How?  
-You go to your current employer and ask for an improvement in your financial conditions or your position in general.  
-
-In 99% of cases it won't be given to you, so at that point you move accordingly to change.  
-
-When you have found the right alternative, you communicate your resignation to your employer with the contractually required notice.  
-
-Do you do this 6 to 12 months after joining the company?  
-
-It doesn't matter when, the important thing is that you have the skills to "hop" to the next job, that if you wait for a salary review or a spontaneously given raise you are ruined!
-  
-Job hopping is as ethically correct as it is for a company to think about its profit.  
-Why do companies can and workers can't?
-
-Then, if the company has any foresight at all, over time it will understand that if it has high turnover they will have to work to hold on to employees through a system of salary adjustment/revision, benefits, and a fair internal career path.
+Ciao!

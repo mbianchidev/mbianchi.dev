@@ -9,7 +9,7 @@ imageAlt: "TODO"
 tags:
   - AI
   - Engineering
-  - GitHub Copilot
+  - Moguri
 ---
 
 # Welcome to Markdown Engineering town
@@ -22,15 +22,15 @@ By "back in my day", I mean roughly five years ago. Still.
 
 *It's Markdown engineering time, bitch.*
 
-Today we use Markdown to give coding agents persistent instructions, define specialists, package reusable skills, load knowledge, and automate repository work.
+Today we use Markdown to give coding agents persistent instructions, package reusable skills, load knowledge, and automate repository work.
 
-In February 2026, GitHub put [Agentic Workflows](https://github.blog/changelog/2026-02-13-github-agentic-workflows-are-now-in-technical-preview/) into technical preview. You describe repository automation in Markdown, compile it into a GitHub Actions workflow, and let an agent handle work such as issue triage, CI investigations, code review, or documentation updates.
+It doesn't matter which agent you use, or which model, or which vendor. They all read Markdown. I use [Moguri](https://moguri.synctune.it), the open source harness I built, exactly because it works with all the models, all the vendors and local AI too, so my Markdown files stay the same when I switch.
 
 Markdown now carries decisions that used to live in YAML, runbooks, and somebody's head.
 
 I call the practice **Markdown engineering**.
 
-> **Full disclosure:** I work for GitHub. These are my personal views, not my employer's.
+> **Full disclosure:** I worked for GitHub until recently. These are my personal views.
 
 ## What I mean by Markdown engineering
 
@@ -44,7 +44,7 @@ Context engineering was about deciding what the model could see while answering 
 
 Markdown engineering turns both into files that persist across sessions, compose with other files, and control repeated work.
 
-Yes, I made up the term. We have all suffered worse terms.
+Yes, I made up the term. Is it a joke? Mostly. But a little bit I mean it. We have all suffered worse terms.
 
 ## The second word matters
 
@@ -68,13 +68,13 @@ I trust Linus Torvalds with a coding agent. I do not trust Bob, who lets an agen
 
 ## The layers of Markdown engineering
 
-I see about five layers. You do not need all of them on day one.
+I see about four layers. You do not need all of them on day one.
 
 ### 1. Instructions tell the agent what your standard(s) looks like
 
 This is where most people start and stop.
 
-GitHub Copilot supports repository-wide instructions in [`.github/copilot-instructions.md`](https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/custom-instructions-support). Depending on the tool, you may also see `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` or whatever else.
+It's a file in your repository that the agent reads before doing anything. Most tools read [`AGENTS.md`](https://agents.md/) these days, but depending on the tool you may also see `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` or whatever else.
 
 Filenames vary. Job's the same.
 
@@ -92,48 +92,23 @@ This is better:
 - Delete temporary files before completing the task and committing code.
 ```
 
+The rule that saves me most often? "Always ensure CI is green". Boring, I know. It works.
+
 A human can ask when something is unclear. An agent may fill the gap with plausible nonsense. Write accordingly.
 
-And needless to say: this is not a 100% guardrail. It's all probabilistic, but we should improve an iterate on these instructions in time. 
+Once I asked an agent a question. A question! It wrote code instead of answering me. In a public repo, when the question was a little bit private. Good job.
+
+And needless to say: this is not a 100% guardrail. It's all probabilistic, but we should improve and iterate on these instructions in time. 
 Models change, they get better (or worse) and so does the harness we use.
 
-### 2. Agents own repeatable jobs
-
-Warning: this concept seems to be deprecated since a couple months, and even if it might be less useful I would still leave it here as I do think it still has a use and specific spaces where this makes sense.
-
-Once the common rules work, you can define specialists.
-
-In GitHub Copilot CLI, [custom agents](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli) are Markdown files with an `.agent.md` extension. Project agents live under `.github/agents/`.
-
-I have built agents for CI/CD migrations, Salesforce integrations, frontend work, and debugging. Each agent owns a narrow job.
-
-A useful agent defines:
-
-- when it should be used (clear start condition)
-- which task it owns (the what)
-- which tools it may access (the skills, scripts, MCPs, APIs)
-- how it makes decisions (the process)
-- when it is done (clear stop condition)
-- what it returns (clear outcome)
-
-Defining a persona is not enough. And please stop anthropomorphizing agents like Anthropic does. They are fancy state machines. No feelings, no conscience.
-
-"You are a world-class security engineer" tells the agent almost nothing and has been proven to have zero impact on results.
-
-"Inspect the changed authentication code, trace untrusted input, report only exploitable findings, and do not modify files" describes a job.
-
-A prompt asks for something once. An agent defines how a class of tasks should be handled repeatedly.
-
-I don't have an example at hand as I mainly use skills now, but the idea is that custom agents should define processes and repeatable steps in your own context
-
-### 3. Skills package reusable expertise
+### 2. Skills package reusable expertise
 
 Agents should not repeat the same instructions everywhere.
 
-[Agent skills](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-cli/customize-copilot/add-skills) package one capability inside a directory. Each skill has a `SKILL.md` file and may include scripts, examples, or reference material.
+[Agent skills](https://agentskills.io/) package one capability inside a directory. Each skill has a `SKILL.md` file and may include scripts, examples, or reference material.
 
 ```text
-.github/skills/actions-troubleshooting/
+skills/actions-troubleshooting/
 ├── SKILL.md
 ├── references/
 └── scripts/
@@ -143,11 +118,9 @@ A skill might teach an agent how to debug GitHub Actions, design a database migr
 
 Write it once. Reuse it where needed.
 
-An agent owns a job. A skill teaches a capability that several agents may need.
+This is a sort of DRY principle for agent instructions.
 
-This is a sort of DRY pricinple for agent instructions.
-
-### 4. Knowledge gives agents somewhere reliable to look
+### 3. Knowledge gives agents somewhere reliable to look
 
 Your agents do not need to know everything. They need to know where the correct information lives.
 
@@ -173,21 +146,21 @@ Do not paste all of this into one giant instruction file. Tell the agent which s
 
 Put these files in version control. Review them like code and give someone ownership. A wrong migration mapping can break production whether it lives in Go, YAML, or plain English.
 
-### 5. Workflows make Markdown operational
+### 4. Workflows make Markdown operational
 
-The last layer makes Markdown operational.
+The last layer is Markdown that runs by itself: on a schedule, or when something happens in your repository.
 
-With [GitHub Agentic Workflows](https://github.github.com/gh-aw/), Markdown source files live under `.github/workflows/`. The `gh aw compile` command turns them into `.lock.yml` workflows that GitHub Actions can execute.
+You describe the job in a file, and your harness or your CI runs an agent with it. [GitHub Agentic Workflows](https://github.github.com/gh-aw/) is one example, it compiles Markdown files into workflows that GitHub Actions can execute. It's not the only way to do it.
 
-Deterministic work such as builds, tests, and deployments should remain standard GitHub Actions. Agentic workflows fit work that requires interpretation and choices, such as investigating a CI failure or triaging an issue.
+Deterministic work such as builds, tests, and deployments should remain in your standard CI. Agentic workflows fit work that requires interpretation and choices, such as investigating a CI failure or triaging an issue.
 
-Permissions matter here. Supported agent jobs use read-only access and sandboxed execution by default. Configured writes can go through safe outputs with narrower permissions.
+Permissions matter here. Start with read-only access and a sandbox, then open up only what the job needs.
 
-That security policy is also Markdown engineering. Which tools can the agent call? What can it write? How much can it spend? What happens when it fails?
+That's also Markdown engineering. Which tools can the agent call? What can it write? How much can it spend? What happens when it fails?
 
 At this point, the Markdown file is no longer documentation about a workflow.
 
-It is the compilation source for the workflow.
+It is the workflow.
 
 ## The uncomfortable truth
 
@@ -201,7 +174,7 @@ The companies who already did the above, are really thriving and achieving more 
 
 Natural language removes the need for syntax. It does not remove the need for precision, determinism, testing, CI and reproducibility.
 
-In some ways, it makes precision even more important. A confusing document can waste an hour-long meeting. A confusing agent definition can touch 50 repositories before lunch, on a Friday.
+In some ways, it makes precision even more important. A confusing document can waste an hour-long meeting. A confusing instructions file can touch 50 repositories before lunch, on a Friday.
 
 ## How to get good (enough) at it
 
@@ -221,9 +194,9 @@ In some ways, it makes precision even more important. A confusing document can w
 
 8. **Version everything.** Review instruction changes in pull requests. A one-line edit can change how every future agent behaves.
 
-9. **Split files that own too much.** I start getting nervous around 500 lines for a skill/agent spec. That number is not a standard. It is when it starts smelling fishy to me personally. A file that large is probably hiding several agents, reusable skills, or reference documents.
+9. **Split files that own too much.** I start getting nervous around 500 lines for a skill. That number is not a standard. It is when it starts smelling fishy to me personally. A file that large is probably hiding several skills or reference documents.
 
-All and all: markdown engineering will not save a bad engineering process.
+All in all: markdown engineering will not save a bad engineering process.
 
 It will automate it.
 

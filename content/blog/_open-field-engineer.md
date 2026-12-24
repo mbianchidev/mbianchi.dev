@@ -13,8 +13,6 @@ tags:
   - Sales Engineering
 ---
 
-> **Full disclosure**: this is a personal project. It has nothing to do with my current or past employers, there's no code or customer data from any of them in it. **TODO(Matteo):** double check this one before publishing, you know, legal and doorbells.
-
 Let's start from the basics.
 
 ## WTF is a field engineer?
@@ -29,21 +27,15 @@ The talking part is the good one: you meet people, you see a lot of different co
 
 ## Why did I build it
 
-Because of the tabs.
+Because sellers are lazy.
 
-Seriously. What did we say in the last call? It's in the transcript. Did they open a ticket about it? Other tab. What about that feature they asked for, did we ship it? Changelog, or ask on Slack and hope. Then somebody needs a report and you have to put it together from five different places, and one of them is Salesforce.
+So I became even lazier than them, and I went so far that I made the full lap and came out on the other side with something that is actually a good software.
 
-Every. Single. Time.
+Think about it. What did we say in the last call? It's in the transcript. Did they open a ticket about it? Other tab. What about that feature they asked for, did we ship it? Changelog, or ask on Slack and hope. Then somebody needs a report and you have to put it together from five different places, and one of them is Salesforce.
 
-You spend more time looking for stuff and updating stuff than doing the actual job.
+Do you want a horror story about RFPs, demos or follow-ups? I won't share mine, but all of them have a little trauma attached lol.
 
-> **TODO(Matteo):** put a real story here, no customer names. The worst RFP, the follow-up you forgot, whatever hurts the most.
-
-"There are a thousand AI tools for sales!" Yep, and I have two problems with those.
-
-One, they make shit up. If an AI makes something up in your code, the tests fail (hopefully). If it makes something up about a customer, you end up promising a feature that doesn't exist, to somebody who's going to remember it forever.
-
-Two, they want you to work their way. Their model, their sales methodology with a weird acronym, their pipeline stages. No thanks.
+"There are a thousand AI tools for sales!" Yep, and I didn't use any of them. They are made for Sales, not for technical folks.
 
 So I made [Open Field Engineer](https://github.com/open-sales-engineering/open-field-engineer).
 
@@ -63,7 +55,7 @@ And there's no methodology inside. You call your stages whatever you want.
 
 ## Ok but is it useful?
 
-I think so! Let me give you some examples:
+I use it for real work, so yes! I use all of it, but a lot the call notes and the prep. Let me give you some examples:
 
 - **Morning.** You get a brief with what matters today, based on your calendar, the follow-ups you owe and your reminders. It tells you why something is at the top. If you don't agree you change it and it remembers.
 - **Before a call.** It prepares you a summary with what happened before, so you don't have to scroll through three months of notes while the customer is already saying "can you hear me?".
@@ -92,7 +84,7 @@ But also because I bet your company has its own version of this. An internal too
 
 And it's a tool with your customers' data in it. You should be able to read the code and run it on your own server, without having to trust me.
 
-It's under the MIT license and it lives in its own org, [Open Sales Engineering](https://open-sales-engineering.synctune.it), because I hope it won't be just my thing forever.
+It's under the MIT license and it lives in its own org, [Open Sales Engineering](https://open-sales-engineering.synctune.it), because it's separate work from my usual.
 
 ## Can I use it?
 
