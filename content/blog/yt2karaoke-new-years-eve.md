@@ -18,7 +18,7 @@ It's 10pm on December 31. Someone says "karaoke?" and the next twenty minutes go
 [yt2karaoke.synctune.it](https://yt2karaoke.synctune.it/) fixes the boring part. 
 
 Yes, I've "vibecoded" this software and the website (terrible but I asked for it to be ugly). It works, it's fun.
-Here's the [repo](https://github.com/mbianchidev/yt2karaoke), it is as open source as it gets.
+Here's the [repo](https://github.com/synctune-music/yt2karaoke), it is as open source as it gets.
 
 Paste YouTube links or pick audio files, sit back and relax. The interface gives you back a ready-to-reproduce instrumental video with lyrics highlighted word by word. Just like good old karaoke at your favorite dive bar.
 
@@ -30,7 +30,7 @@ Don't expect FOH stuff. It's a basic mixer, perfectly fine for karaoke!
 ## How it works
 
 1. It downloads the audio with yt-dlp, or uses your local files.
-2. [Demucs](https://github.com/facebookresearch/demucs) splits the vocals from the instrumental. If you run my [track2stem](https://github.com/mbianchidev/track2stem) service, it can do the splitting instead.
+2. [Demucs](https://github.com/facebookresearch/demucs) splits the vocals from the instrumental. If you run my [track2stem](https://github.com/synctune-music/track2stem) service, it can do the splitting instead.
 3. [Whisper](https://github.com/openai/whisper) listens to the isolated vocals and gets the right timestamp for every word.
 4. Pillow draws an animated background and the highlighted lyrics, and FFmpeg turns it into an MP4.
 5. The studio side plays the instrumental video and mixes your microphone, and as much of the original singer as you want, live in the browser. Btw I also built [Studio Duo](https://studio-duo.synctune.it/) a simple enough DAW (comparable with Reaper), if you end up wanting to record your best karaoke songs.
@@ -66,7 +66,7 @@ Use 3.14. Python 3.15 doesn't work at the moment, because one of Demucs native d
 If you trust me execute these commands:
 
 ```bash
-git clone https://github.com/mbianchidev/yt2karaoke.git
+git clone https://github.com/synctune-music/yt2karaoke.git
 cd yt2karaoke
 python3.14 -m venv .venv
 source .venv/bin/activate

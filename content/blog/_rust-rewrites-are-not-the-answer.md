@@ -29,7 +29,7 @@ A faster algo. Which one? I didn't say. Faster than what, and why is the current
 
 Why did I do it? Just because I could!
 
-The result is called [Etcqlite](https://github.com/mbianchidev/etcqlite), it's open source, it's about 15k lines of Rust and it is 96 times slower than etcd.
+The result is called [Etcqlite](https://github.com/synctune-open/etcqlite), it's open source, it's about 15k lines of Rust and it is 96 times slower than etcd.
 
 Not 96%. 96 _times_.
 
@@ -68,7 +68,7 @@ And yes, it uses way less memory. It's also doing basically nothing, so I wouldn
 
 Before writing any code I got the agent to write a plan, as I always do. That plan had a list of risks, and it was committed 11 minutes after I created the repo.
 
-You can still [read it](https://github.com/mbianchidev/etcqlite/blob/main/docs/decisions-and-risks.md). Some of those risks, in human words:
+You can still [read it](https://github.com/synctune-open/etcqlite/blob/main/docs/decisions-and-risks.md). Some of those risks, in human words:
 
 - SQLite needs to flush to disk more often, so writes will be slower than etcd
 - etcd gives every write a number, in order, so a fancier algorithm won't help much

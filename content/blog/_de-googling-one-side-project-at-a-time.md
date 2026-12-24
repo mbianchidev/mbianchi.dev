@@ -68,8 +68,8 @@ And then there's all the rest. I've built a bunch of stuff, with AI mostly, so I
 - **[SendBox](https://github.com/sendbox-dev/sendbox)** - A sandbox for said agents, because I don't want them to roam around free on my laptop.
 - **[PDF Tools](https://github.com/mbianchidev/pdf-tools)** and **[img tools](https://github.com/mbianchidev/img-tools)** - Have you ever uploaded your ID to the first "merge pdf free" result on Google? Yeah. Don't.
 - **[LaTeX Editor](https://github.com/mbianchidev/latex-editor)** - Overleaf, but it's yours.
-- **[Track2Stem](https://github.com/mbianchidev/track2stem)** - Splits a song into vocals, drums, bass and so on. Like Moises, without limits.
-- **[AnyTrack Converter](https://github.com/mbianchidev/anytrack-converter)** - Converts any audio file, without the 12 fake download buttons.
+- **[Track2Stem](https://github.com/synctune-music/track2stem)** - Splits a song into vocals, drums, bass and so on. Like Moises, without limits.
+- **[AnyTrack Converter](https://github.com/synctune-music/anytrack-converter)** - Converts any audio file, without the 12 fake download buttons.
 
 All open source. You can find more [here](https://synctune.it/projects).
 
