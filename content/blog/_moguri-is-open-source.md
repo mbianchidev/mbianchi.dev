@@ -1,5 +1,5 @@
 ---
-title: "Hey, I built Moguri. Maybe use it?"
+title: "Every coding harness is buggy, so I built my own"
 date: "2027-01-26T09:00:00+01:00"
 editedAt: null
 author: "Matteo Bianchi"
