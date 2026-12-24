@@ -1,6 +1,6 @@
 ---
 title: "128 GB of RAM and I still can't replace Opus"
-date: "YYYY-MM-DDT09:00:00+02:00"
+date: "2027-01-05T09:00:00+01:00"
 editedAt: null
 author: "Matteo Bianchi"
 category: "AI"
@@ -176,7 +176,7 @@ I'd use Q2 if I'm sitting there waiting, and MXFP4 for something that can run ov
 
 Qwen isn't bad, it just has no job here. It's about as fast as Nano and behind it on every benchmark above except raw accuracy.
 
-Local models can help, but for speed of execution and proper engineering work you still need a frontier model, with a high level of reasoning too. That doesn't mean everything needs GPT-6.3 Astra or Fable 5.2. Opus 5.5 and GPT-6.2 Sol do great at most tasks without much re-prompting. In February I was prompting 10 times for a simple change, which is very funny to think about now.
+Local models can help, but for speed of execution and proper engineering work you still need a frontier model, with a high level of reasoning too. That doesn't mean everything needs GPT-6.3 Astra or Fable 5.2. Opus 5.5 and GPT-6.2 Sol do great at most tasks without much re-prompting. Last February I was prompting 10 times for a simple change, which is very funny to think about now.
 
 ## The boring reason: money
 

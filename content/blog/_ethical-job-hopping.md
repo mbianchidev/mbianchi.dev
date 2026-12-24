@@ -1,6 +1,6 @@
 ---
 title: "Ethical job hopping"
-date: "YYYY-MM-DDT09:00:00+02:00"
+date: "2027-02-09T09:00:00+01:00"
 editedAt: null
 author: "Matteo Bianchi"
 category: "Career"

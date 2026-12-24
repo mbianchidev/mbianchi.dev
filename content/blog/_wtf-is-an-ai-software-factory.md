@@ -1,6 +1,6 @@
 ---
 title: "WTF is an AI software factory?"
-date: "YYYY-MM-DDT09:00:00+02:00"
+date: "2027-01-19T09:00:00+01:00"
 updated: "2026-12-24"
 author: "Matteo Bianchi"
 category: "AI"

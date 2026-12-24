@@ -1,6 +1,6 @@
 ---
 title: "You don't need a degree. You need to study."
-date: "YYYY-MM-DDT09:00:00+02:00"
+date: "2027-02-23T09:00:00+01:00"
 author: "Matteo Bianchi"
 category: "Engineering"
 excerpt: "A (CS) degree can open doors, but it is not the only legitimate way into tech."

@@ -1,6 +1,6 @@
 ---
 title: "Breaking up with Google (and every other vendor)"
-date: "YYYY-MM-DDT09:00:00+02:00"
+date: "2027-01-12T09:00:00+01:00"
 editedAt: null
 author: "Matteo Bianchi"
 category: "Open Source"

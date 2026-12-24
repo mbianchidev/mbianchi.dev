@@ -1,6 +1,6 @@
 ---
 title: "WTF is Open Field Engineer?"
-date: "YYYY-MM-DDT09:00:00+02:00"
+date: "2027-03-02T09:00:00+01:00"
 editedAt: null
 author: "Matteo Bianchi"
 category: "Open Source"
