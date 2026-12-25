@@ -51,7 +51,7 @@
     {
       "name": "Engineering Interviews",
       "description": "Interview questions, coding challenges, and explanations for engineers preparing for technical interviews",
-      "url": "https://github.com/mbianchidev/engineering-interviews",
+      "url": "https://github.com/synctune-edu/engineering-interviews",
       "stars": "13",
       "techStack": [
         "TypeScript",
