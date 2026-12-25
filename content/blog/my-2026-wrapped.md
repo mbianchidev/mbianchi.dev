@@ -76,7 +76,7 @@ All the other projects I've been working on have a main point in common: Studio 
 
 I wanted to create a DAW (Digital Audio Workstation) that was reliable for live sets and tuned to heavy music. This is the result, currently being used by a couple of folks in my circle, and of course by me, my guitarist and some random folks on the internet as well. It's not 100% production ready but I'm happy with how it works, the workflow feels natural and very close to how Reaper, Logic and other commercial DAWs work.
 
-It is [open source](https://github.com/mbianchidev/studio-duo), unfortunately under AGPL-3 due to Juce being the framework I used to bootstrap the project - that might change in the future and I might pass it under MIT if I succeed in the effort.
+It is [open source](https://github.com/synctune-music/studio-duo), unfortunately under AGPL-3 due to Juce being the framework I used to bootstrap the project - that might change in the future and I might pass it under MIT if I succeed in the effort.
 
 On top of the DAW, I'm working on a VST for my fellow screamers called ScreamForge, an open source karaoke machine, [yt2karaoke](https://yt2karaoke.synctune.it/) and kept working on a couple more.
 
