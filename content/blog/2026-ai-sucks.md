@@ -153,13 +153,13 @@ This is how I've built a bunch of different projects since March, some of which 
 
 - **[sendbox](https://github.com/mbianchidev/sendbox)** - An all-in-one sandbox for agents, integrated with devcontainers based on kata-containers
 - **[porto](https://github.com/mbianchidev/porto)** - A self-hosted apps orchestrator
-- **[SQL not-so-lite](https://github.com/mbianchidev/sql-not-so-lite)** - Lightweight SQLite-as-a-service daemon with gRPC API and web GUI
+- **[SQL not-so-lite](https://github.com/synctune-open/sql-not-so-lite)** - Lightweight SQLite-as-a-service daemon with gRPC API and web GUI
 - **[killswitch](https://github.com/mbianchidev/kill-switch)** - A low footprint resource manager and utility for your MacOS
 - **yt2karaoke** - The must have for all good parties, convert youtube videos into karaoke experiences (powered by track2stem)
 - **Scream Forge** - A VST for metal singers, includes a chain with: a compressor, EQ, pitch up/down, echo/reverb, de-esser and more
-- **[Track2Stem](https://github.com/mbianchidev/track2stem)** - Separate any track into multiple stems, with the cool kind of AI (Hybrid Spectrogram and Waveform Source Separation)
-- **[AnyTrack Converter](https://github.com/mbianchidev/anytrack-converter)** - Convert any audio file or YouTube video to any format, with metadata editing
-- **[Open Playlist Engine](https://github.com/mbianchidev/mbianchidev/blob/master/mbianchidev/open-playlist-engine)** - The first implementation on top of the open playlist idea, mainly helping users migrating off Spotify to various targets
+- **[Track2Stem](https://github.com/synctune-music/track2stem)** - Separate any track into multiple stems, with the cool kind of AI (Hybrid Spectrogram and Waveform Source Separation)
+- **[AnyTrack Converter](https://github.com/synctune-music/anytrack-converter)** - Convert any audio file or YouTube video to any format, with metadata editing
+- **[Open Playlist Engine](https://github.com/mbianchidev/mbianchidev/blob/master/synctune-music/open-playlist-engine)** - The first implementation on top of the open playlist idea, mainly helping users migrating off Spotify to various targets
 
 You can find more of these right in [my GitHub profile](https://github.com/mbianchidev/mbianchidev/blob/master/README.md).
 
