@@ -78,7 +78,9 @@ a development server at `http://localhost:3000` and can reuse an existing one
 outside CI. Avoid running the tests against an unrelated server on that port.
 
 CI keeps the `Lint, test, and build` check on pull requests, including drafts
-and subsequent pushes, and on pushes to `main`. It uses two Playwright workers
+and subsequent pushes, and on pushes to `main`. Changes that touch only
+Markdown, blog posts included, skip it, so run the tests and build locally
+before publishing a post. It uses two Playwright workers
 on the public Ubuntu runner and installs only Chromium's headless shell with
 `npx playwright install --with-deps --only-shell chromium`. Headed local tests
 still need the full `npx playwright install chromium` installation. The workflow
