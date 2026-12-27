@@ -1,6 +1,6 @@
 ---
 title: "128 GB of RAM and I still can't replace Opus"
-date: "2027-01-05T09:00:00+01:00"
+date: "2027-01-06T09:00:00+01:00"
 editedAt: null
 author: "Matteo Bianchi"
 category: "AI"

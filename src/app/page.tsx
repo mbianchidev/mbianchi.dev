@@ -1,3 +1,4 @@
+import { Announcement } from '@/components/Announcement'
 import { Benchmarks } from '@/components/Benchmarks'
 import { Capabilities } from '@/components/Capabilities'
 import { Compliance } from '@/components/Compliance'
@@ -18,6 +19,7 @@ export const metadata = createPageMetadata({
 export default function Home() {
   return (
     <div className={styles.home}>
+      <Announcement />
       <Hero />
       <Capabilities />
       <TrustedBy />
