@@ -206,4 +206,6 @@ No. DEFINITELY not. A model that fits in less than half of my memory, writes at 
 
 Sure, if I had infinite tokens I wouldn't even think about this. But that doesn't last forever, and when the AI bubble bursts I'll look back at this choice with a pinch of pride, and some thankfulness towards my past self.
 
+Oh, one more thing: I now work at [Grafana Labs](https://grafana.com/) as a Member of Technical Staff. The laptop and the opinions in this blog are still mine.
+
 Numbers checked on December 19, 2026. They'll be old by the time you read them.

@@ -14,7 +14,6 @@ Rebuild the export after changing content or configuration.
 | Open-source evidence | [src/data/projects.json](../src/data/projects.json) |
 | Customer history and local logo mapping | [src/data/customers.json](../src/data/customers.json), [src/data/customerLogos.ts](../src/data/customerLogos.ts) |
 | Team page roles and photos | [src/data/team.ts](../src/data/team.ts), black and white WebP files in `src/assets/team/` |
-| Homepage announcement bar | [src/components/Announcement.tsx](../src/components/Announcement.tsx) |
 | Career roles, departments, and locations | [src/data/jobs.ts](../src/data/jobs.ts) |
 | Integration inventory | [src/data/integrations.ts](../src/data/integrations.ts) |
 | Short links | [src/data/redirects.json](../src/data/redirects.json) and matching App Router pages |

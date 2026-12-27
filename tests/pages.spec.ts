@@ -824,14 +824,6 @@ test.describe('Static route experience', () => {
       .toBe(true);
   });
 
-  test('announces the current role on the homepage', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
-
-    const announcement = page.getByRole('complementary', { name: 'Announcement' });
-    await expect(announcement).toBeVisible();
-    await expect(announcement.getByRole('link')).toHaveAttribute('href', '/customers/');
-  });
-
   test('renders the Duck Runtime identity and app metadata', async ({ page }) => {
     await page.goto('/', { waitUntil: 'load' });
 

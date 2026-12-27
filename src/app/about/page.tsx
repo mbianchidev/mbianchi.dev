@@ -183,9 +183,6 @@ const chapters = [
           with the idea to go back to Engineering proper one day.
         </p>
         <p>
-          Now I work at Grafana Labs as a Member of Technical Staff.
-        </p>
-        <p>
           Pre-sales is not really my thing, but I enjoy talking with customers and diving into the
           nitty-gritty of complex, foundational products such as GitHub Actions.
         </p>
@@ -260,7 +257,7 @@ export default function About() {
         </div>
 
         <div className={styles.signoff}>
-          <p>What will I build in 2027 and beyond? Who knows.</p>
+          <p>What will I do in 2027 and beyond? Who knows.</p>
           <strong>To be continued…</strong>
           <div aria-label="Signed by Matteo Bianchi">
             <span>Matteo</span>

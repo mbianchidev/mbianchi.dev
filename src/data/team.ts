@@ -78,7 +78,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'technical-staff',
     role: 'Member of Technical Staff',
-    bio: 'Our newest title. You will find him at Grafana Labs, the rest of the team is very proud.',
+    bio: 'Our newest title. Nobody on the team can explain what it means, him included.',
     photo: technicalStaff,
     alt: 'Matteo with a moustache next to his laptop on stage in Barcelona',
   },
