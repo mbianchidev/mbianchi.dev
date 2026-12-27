@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { ResponsivePortrait } from '@/components/ResponsivePortrait'
 import { profilePortrait } from '@/lib/siteConfig'
 import styles from './about.module.css'
@@ -207,6 +208,7 @@ export default function About() {
               Read the note
               <span aria-hidden="true">↓</span>
             </a>
+            <Link className={styles.teamLink} href="/team">Meet the team</Link>
           </div>
 
           <figure className={styles.portrait}>

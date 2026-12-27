@@ -14,6 +14,7 @@ import gdf from '@/assets/customer-logos/gdf.webp'
 import glg from '@/assets/customer-logos/glg.webp'
 import generali from '@/assets/customer-logos/gen.webp'
 import github from '@/assets/customer-logos/ghb.webp'
+import grafana from '@/assets/customer-logos/grf.svg'
 import greenChic from '@/assets/customer-logos/grnc.webp'
 import infocert from '@/assets/customer-logos/ice.webp'
 import ing from '@/assets/customer-logos/ing.webp'
@@ -50,6 +51,7 @@ export const customerLogos: Record<string, StaticImageData> = {
   GEN: generali,
   GHB: github,
   GLG: glg,
+  GRF: grafana,
   GRNC: greenChic,
   ICE: infocert,
   ING: ing,

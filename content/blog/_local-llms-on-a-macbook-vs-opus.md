@@ -1,6 +1,6 @@
 ---
 title: "128 GB of RAM and I still can't replace Opus"
-date: "2027-01-05T09:00:00+01:00"
+date: "2027-01-06T09:00:00+01:00"
 editedAt: null
 author: "Matteo Bianchi"
 category: "AI"
@@ -205,5 +205,7 @@ DwarfStar calls itself beta quality, and Nano is a preview. Read [the license](h
 No. DEFINITELY not. A model that fits in less than half of my memory, writes at 80 tokens per second and admits when it doesn't know something is useful. And a painfully slow one that takes care of my side projects is useful too. They're just not Opus.
 
 Sure, if I had infinite tokens I wouldn't even think about this. But that doesn't last forever, and when the AI bubble bursts I'll look back at this choice with a pinch of pride, and some thankfulness towards my past self.
+
+Oh, one more thing: I now work at [Grafana Labs](https://grafana.com/) as a Member of Technical Staff. The laptop and the opinions in this blog are still mine.
 
 Numbers checked on December 19, 2026. They'll be old by the time you read them.

@@ -1,17 +1,16 @@
 {
   "companies": [
     {
-      "code": "TBA",
-      "companyName": "To Be Announced",
-      "countryFlag": "🤫",
-      "companyType": "Stealth",
-      "companySector": "Classified",
-      "companyUrl": "",
-      "role": "Classified",
-      "story": "New company, new role, new NDA. I cannot say more yet, and yes, it is killing me. Check back in 2027.",
+      "code": "GRF",
+      "companyName": "Grafana Labs",
+      "countryFlag": "🇺🇸",
+      "companyType": "Enterprise",
+      "companySector": "Observability",
+      "companyUrl": "https://grafana.com/",
+      "role": "Member of Technical Staff",
+      "story": "The secret is out, I work at Grafana now. Yes, I will look at your dashboards.",
       "year": "2027-now",
       "show": true,
-      "logoLabel": "???",
       "achievements": []
     },
     {

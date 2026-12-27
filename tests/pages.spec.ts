@@ -55,6 +55,7 @@ const pages = [
   { name: 'homepage', path: '/' },
   { name: 'links', path: '/links' },
   { name: 'about', path: '/about' },
+  { name: 'team', path: '/team' },
   { name: 'blog', path: '/blog' },
   {
     name: 'blog-article',
@@ -798,6 +799,26 @@ test.describe('Static route experience', () => {
     await page.locator('header button[aria-controls]').click();
     const aboutLink = page.locator('header nav a[href="/about/"]');
     await expect(aboutLink).toHaveAttribute('aria-current', 'page');
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+      .toBe(true);
+  });
+
+  test('presents every team member with a photo and role', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('/team', { waitUntil: 'domcontentloaded' });
+
+    const members = page.locator('[data-team-member]');
+    expect(await members.count()).toBeGreaterThan(0);
+    for (const member of await members.all()) {
+      await expect(member.getByRole('heading', { level: 2 })).toHaveText(/\S/);
+      const photo = member.getByRole('img');
+      await expect(photo).toHaveAttribute('alt', /\S/);
+      await photo.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+        .toBeGreaterThan(0);
+    }
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
       .toBe(true);
@@ -1668,7 +1689,7 @@ test.describe('Static route experience', () => {
     )).toEqual(['/#features', '/#integrations', '/pricing/', '/roadmap/']);
     expect(await company.locator('a').evaluateAll((links) =>
       links.map((link) => link.getAttribute('href'))
-    )).toEqual(['/open-source/', '/about/', '/careers/', '/customers/']);
+    )).toEqual(['/open-source/', '/about/', '/team/', '/careers/', '/customers/']);
     expect(await resources.locator('a').evaluateAll((links) =>
       links.map((link) => link.getAttribute('href'))
     )).toEqual([
@@ -1747,13 +1768,13 @@ test.describe('Static route experience', () => {
     const historyImages = historyLogos.locator('img');
     await expect(historyEntries).toHaveCount(7);
     await expect(historyLogos).toHaveCount(7);
-    await expect(historyImages).toHaveCount(6);
+    await expect(historyImages).toHaveCount(7);
     await expect(historyImages.first()).toBeVisible();
 
     await page.locator('[data-load-more-customers]').click();
     await expect(historyEntries).toHaveCount(14);
     await expect(historyLogos).toHaveCount(14);
-    await expect(historyImages).toHaveCount(12);
+    await expect(historyImages).toHaveCount(13);
 
     await expect
       .poll(() => historyImages.evaluateAll((images) =>

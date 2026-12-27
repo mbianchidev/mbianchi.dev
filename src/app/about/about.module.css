@@ -82,6 +82,20 @@
     transform: translateY(-2px);
 }
 
+.teamLink {
+    display: inline-block;
+    margin-left: 22px;
+    padding: 14px 0;
+    color: var(--text-primary);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.teamLink:hover {
+    color: var(--primary-color);
+}
+
 .portrait {
     position: relative;
     margin: 0;
