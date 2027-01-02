@@ -81,7 +81,7 @@ It runs on Macs with Apple Silicon, and since 0.36 on Linux and Windows 11 too. 
 On a Mac, with Homebrew:
 
 ```sh
-brew install --cask mbianchidev/tap/moguri
+brew install --cask synctune-io/tap/moguri
 ```
 
 macOS will block it the first time, because the app is not notarized. Go to **System Settings > Privacy & Security** and click **Open Anyway**.
@@ -89,7 +89,7 @@ macOS will block it the first time, because the app is not notarized. Go to **Sy
 If you only want the terminal one:
 
 ```sh
-brew install mbianchidev/tap/moguri-tui
+brew install synctune-io/tap/moguri-tui
 ```
 
 Pick one of the two, not both, they fight over the same `moguri` command.
